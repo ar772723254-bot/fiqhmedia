@@ -2,6 +2,7 @@
 <html lang="uz-Cyrl" dir="ltr">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -11,27 +12,30 @@
 
     <meta
         name="description"
-        content="Fiqh Media — Қуръони Карим, фатволар, намоз вақтлари ва диний-маърифий янгиликлар платформаси."
+        content="Fiqh Media Education — Қуръони Карим, фатволар, намоз вақтлари ва диний-маърифий янгиликлар."
     >
 
     <meta name="theme-color" content="#17594E">
 
-    <title>Fiqh Media — Илм ва маърифат</title>
+    <title>Fiqh Media Education</title>
 
     <link rel="stylesheet" href="css/style.css">
 
     <script src="js/app.js" defer></script>
+
 </head>
 
 <body>
 
-    <!-- ЮҚОРИ БОШҚАРУВ ПАНЕЛИ -->
+    <!-- =====================================
+         ЮҚОРИ БОШҚАРУВ ПАНЕЛИ
+    ====================================== -->
 
     <header class="header">
 
         <div class="container header-inner">
 
-            <a href="#home" class="logo" aria-label="Fiqh Media">
+            <a href="#home" class="logo">
 
                 <svg
                     width="52"
@@ -40,6 +44,7 @@
                     fill="none"
                     aria-hidden="true"
                 >
+
                     <path
                         d="M32 8 C16 16 16 29 32 40
                            C48 29 48 16 32 8Z"
@@ -71,18 +76,14 @@
                         stroke="#86A99A"
                         stroke-width="3"
                     />
+
                 </svg>
 
                 <span>Fiqh Media</span>
 
             </a>
 
-            <!-- АСОСИЙ МЕНЮ -->
-
-            <nav
-                class="desktop-nav"
-                aria-label="Асосий меню"
-            >
+            <nav class="desktop-nav" aria-label="Асосий меню">
 
                 <a href="#home" class="nav-link active">
                     Бош саҳифа
@@ -100,9 +101,16 @@
                     Янгиликлар
                 </a>
 
-            </nav>
+                <button
+                    type="button"
+                    class="tariff-nav-button"
+                    data-open-plans
+                    aria-haspopup="dialog"
+                >
+                    Тарифлар
+                </button>
 
-            <!-- БОШҚАРУВ ТУГМАЛАРИ -->
+            </nav>
 
             <div class="header-actions">
 
@@ -112,23 +120,27 @@
                     id="searchButton"
                     aria-label="Қидирув"
                 >
+
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="10.5" cy="10.5" r="7.5"/>
                         <path d="M16 16L22 22"/>
                     </svg>
+
                 </button>
 
                 <button
                     type="button"
-                    class="icon-button bookmark-main"
+                    class="icon-button"
                     id="bookmarksButton"
                     aria-label="Сараланганлар"
                 >
+
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M6 3H18V21L12 17L6 21Z"/>
                     </svg>
 
                     <span id="bookmarkCount" hidden>0</span>
+
                 </button>
 
                 <button
@@ -138,12 +150,14 @@
                     aria-label="Тунги режим"
                     aria-pressed="false"
                 >
+
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
                             d="M20 14A9 9 0 0 1 10 4
                                A9 9 0 1 0 20 14Z"
                         />
                     </svg>
+
                 </button>
 
                 <button
@@ -154,9 +168,11 @@
                     aria-expanded="false"
                     aria-controls="mobileMenu"
                 >
+
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 6H21M3 12H21M3 18H21"/>
                     </svg>
+
                 </button>
 
             </div>
@@ -171,22 +187,34 @@
             aria-label="Мобил меню"
             hidden
         >
+
             <a href="#home">Бош саҳифа</a>
             <a href="#quran">Қуръони Карим</a>
             <a href="#prayers">Намоз вақтлари</a>
             <a href="#fatwas">Фатволар</a>
             <a href="#news">Янгиликлар</a>
             <a href="#services">Хизматлар</a>
+
+            <button
+                type="button"
+                class="tariff-nav-button"
+                data-open-plans
+            >
+                Тарифлар
+            </button>
+
         </nav>
 
     </header>
 
-    <!-- ҚИДИРУВ ПАНЕЛИ -->
+    <!-- =====================================
+         ҚИДИРУВ
+    ====================================== -->
 
     <section
         class="search-panel"
         id="searchPanel"
-        aria-label="Қидирув панели"
+        aria-label="Қидирув"
         hidden
     >
 
@@ -221,11 +249,13 @@
 
     </section>
 
-    <!-- АСОСИЙ САҲИФА -->
+    <!-- =====================================
+         АСОСИЙ САҲИФА
+    ====================================== -->
 
     <main class="container" id="home">
 
-        <!-- ҚУРЪОНИ КАРИМ БАННЕРИ -->
+        <!-- ҚУРЪОНИ КАРИМ -->
 
         <section class="hero" id="quran">
 
@@ -252,6 +282,7 @@
                     class="primary-button"
                     id="readQuran"
                 >
+
                     Ўқишни бошлаш
 
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -262,7 +293,7 @@
 
             </div>
 
-            <!-- МАНЗАРА ВА МАСЖИД ТАСВИРИ -->
+            <!-- МАСЖИД ВА ТАБИАТ МАНЗАРАСИ -->
 
             <div class="hero-art" aria-hidden="true">
 
@@ -280,15 +311,8 @@
                             x2="0"
                             y2="1"
                         >
-                            <stop
-                                offset="0%"
-                                stop-color="#DCEAE4"
-                            />
-
-                            <stop
-                                offset="100%"
-                                stop-color="#F6E9CF"
-                            />
+                            <stop offset="0%" stop-color="#DCEAE4"/>
+                            <stop offset="100%" stop-color="#F6E9CF"/>
                         </linearGradient>
 
                         <linearGradient
@@ -298,15 +322,8 @@
                             x2="1"
                             y2="1"
                         >
-                            <stop
-                                offset="0%"
-                                stop-color="#70B8AE"
-                            />
-
-                            <stop
-                                offset="100%"
-                                stop-color="#17594E"
-                            />
+                            <stop offset="0%" stop-color="#70B8AE"/>
+                            <stop offset="100%" stop-color="#17594E"/>
                         </linearGradient>
 
                     </defs>
@@ -407,33 +424,10 @@
 
                     <g fill="#326B55">
 
-                        <ellipse
-                            cx="442"
-                            cy="296"
-                            rx="17"
-                            ry="73"
-                        />
-
-                        <ellipse
-                            cx="460"
-                            cy="320"
-                            rx="15"
-                            ry="55"
-                        />
-
-                        <ellipse
-                            cx="755"
-                            cy="290"
-                            rx="19"
-                            ry="81"
-                        />
-
-                        <ellipse
-                            cx="783"
-                            cy="310"
-                            rx="14"
-                            ry="64"
-                        />
+                        <ellipse cx="442" cy="296" rx="17" ry="73"/>
+                        <ellipse cx="460" cy="320" rx="15" ry="55"/>
+                        <ellipse cx="755" cy="290" rx="19" ry="81"/>
+                        <ellipse cx="783" cy="310" rx="14" ry="64"/>
 
                     </g>
 
@@ -455,7 +449,9 @@
 
         </section>
 
-        <!-- НАМОЗ ВАҚТЛАРИ -->
+        <!-- =====================================
+             НАМОЗ ВАҚТЛАРИ
+        ====================================== -->
 
         <section
             class="prayer-section"
@@ -466,55 +462,41 @@
             <div class="prayer-header">
 
                 <div>
+
                     <h2 id="prayerTitle">
                         Намоз вақтлари
                     </h2>
 
                     <p id="currentDate"></p>
+
                 </div>
 
                 <div class="location-box">
 
                     <svg viewBox="0 0 24 24" aria-hidden="true">
+
                         <path
                             d="M20 10C20 16 12 22 12 22
                                S4 16 4 10A8 8 0 1 1 20 10Z"
                         />
 
                         <circle cx="12" cy="10" r="2.5"/>
+
                     </svg>
 
                     <select
                         id="citySelect"
                         aria-label="Шаҳарни танланг"
                     >
-                        <option value="Хонобод">
-                            Хонобод
-                        </option>
 
-                        <option value="Андижон">
-                            Андижон
-                        </option>
+                        <option value="Хонобод">Хонобод</option>
+                        <option value="Андижон">Андижон</option>
+                        <option value="Тошкент">Тошкент</option>
+                        <option value="Наманган">Наманган</option>
+                        <option value="Фарғона">Фарғона</option>
+                        <option value="Самарқанд">Самарқанд</option>
+                        <option value="Бухоро">Бухоро</option>
 
-                        <option value="Тошкент">
-                            Тошкент
-                        </option>
-
-                        <option value="Наманган">
-                            Наманган
-                        </option>
-
-                        <option value="Фарғона">
-                            Фарғона
-                        </option>
-
-                        <option value="Самарқанд">
-                            Самарқанд
-                        </option>
-
-                        <option value="Бухоро">
-                            Бухоро
-                        </option>
                     </select>
 
                 </div>
@@ -530,7 +512,6 @@
                     </span>
 
                     <h3>Жума</h3>
-
                     <strong id="jumaTime">—:—</strong>
 
                 </article>
@@ -542,7 +523,6 @@
                     </span>
 
                     <h3>Бомдод</h3>
-
                     <strong id="fajrTime">—:—</strong>
 
                 </article>
@@ -554,7 +534,6 @@
                     </span>
 
                     <h3>Пешин</h3>
-
                     <strong id="dhuhrTime">—:—</strong>
 
                 </article>
@@ -566,7 +545,6 @@
                     </span>
 
                     <h3>Аср</h3>
-
                     <strong id="asrTime">—:—</strong>
 
                 </article>
@@ -578,7 +556,6 @@
                     </span>
 
                     <h3>Шом</h3>
-
                     <strong id="maghribTime">—:—</strong>
 
                 </article>
@@ -590,7 +567,6 @@
                     </span>
 
                     <h3>Хуфтон</h3>
-
                     <strong id="ishaTime">—:—</strong>
 
                 </article>
@@ -603,11 +579,11 @@
 
         </section>
 
-        <!-- ФАТВОЛАР ВА ЯНГИЛИКЛАР -->
+        <!-- =====================================
+             ФАТВОЛАР ВА ЯНГИЛИКЛАР
+        ====================================== -->
 
         <div class="content-grid">
-
-            <!-- ФАТВОЛАР -->
 
             <section class="content-section" id="fatwas">
 
@@ -639,8 +615,6 @@
                 ></div>
 
             </section>
-
-            <!-- ЯНГИЛИКЛАР -->
 
             <section class="content-section" id="news">
 
@@ -675,12 +649,16 @@
 
         </div>
 
-        <!-- ҚЎШИМЧА ХИЗМАТЛАР -->
+        <!-- =====================================
+             ФОЙДАЛИ ХИЗМАТЛАР
+        ====================================== -->
 
         <section class="services" id="services">
 
             <div class="section-heading">
+
                 <h2>Фойдали хизматлар</h2>
+
             </div>
 
             <div class="services-grid">
@@ -711,9 +689,7 @@
 
                     <strong>Қибла</strong>
 
-                    <small>
-                        Йўналишни аниқлаш
-                    </small>
+                    <small>Йўналишни аниқлаш</small>
 
                 </button>
 
@@ -727,9 +703,7 @@
 
                     <strong>Сараланганлар</strong>
 
-                    <small>
-                        Сақланган материаллар
-                    </small>
+                    <small>Сақланган материаллар</small>
 
                 </button>
 
@@ -743,9 +717,7 @@
 
                     <strong>Ўқиш тарихи</strong>
 
-                    <small>
-                        Охирги мутолаалар
-                    </small>
+                    <small>Охирги мутолаалар</small>
 
                 </button>
 
@@ -753,9 +725,35 @@
 
         </section>
 
+        <!-- ТАРИФЛАРГА ҚАЙТА КИРИШ -->
+
+        <section class="subscription-banner">
+
+            <div>
+
+                <h2>Fiqh Media Education</h2>
+
+                <p>
+                    Сунъий интеллект имкониятлари билан танишинг.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="primary-button"
+                data-open-plans
+            >
+                Тарифларни кўриш →
+            </button>
+
+        </section>
+
     </main>
 
-    <!-- САҲИФАНИНГ ПАСТКИ ҚИСМИ -->
+    <!-- =====================================
+         САҲИФАНИНГ ПАСТКИ ҚИСМИ
+    ====================================== -->
 
     <footer class="footer">
 
@@ -765,9 +763,7 @@
 
                 <strong>Fiqh Media</strong>
 
-                <p>
-                    Илм, сокинлик ва маърифат.
-                </p>
+                <p>Илм, сокинлик ва маърифат.</p>
 
             </div>
 
@@ -777,13 +773,13 @@
 
         </div>
 
-        <!-- Мавжуд JavaScript билан мослик учун -->
-
         <span id="currentYear" hidden>2026</span>
 
     </footer>
 
-    <!-- МОБИЛ ПАСТКИ НАВИГАЦИЯ -->
+    <!-- =====================================
+         МОБИЛ НАВИГАЦИЯ
+    ====================================== -->
 
     <nav
         class="bottom-nav"
@@ -793,9 +789,7 @@
         <a href="#home" class="bottom-link active">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                    d="M3 10L12 3L21 10V21H15V14H9V21H3Z"
-                />
+                <path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>
             </svg>
 
             <span>Асосий</span>
@@ -858,7 +852,9 @@
 
     </nav>
 
-    <!-- МАЪЛУМОТ ОЙНАСИ -->
+    <!-- =====================================
+         АСОСИЙ МАЪЛУМОТ ОЙНАСИ
+    ====================================== -->
 
     <dialog
         class="modal"
@@ -868,9 +864,7 @@
 
         <div class="modal-header">
 
-            <h2 id="modalTitle">
-                Маълумот
-            </h2>
+            <h2 id="modalTitle">Маълумот</h2>
 
             <button
                 type="button"
@@ -890,6 +884,241 @@
 
     </dialog>
 
+    <!-- =====================================
+         ТАРИФЛАР МОДАЛ ОЙНАСИ
+    ====================================== -->
+
+    <dialog
+        class="pricing-modal"
+        id="pricingModal"
+        aria-labelledby="pricingTitle"
+        aria-describedby="pricingDescription"
+    >
+
+        <div class="pricing-top">
+
+            <div class="pricing-brand">
+                Fiqh Media Education
+            </div>
+
+            <button
+                type="button"
+                class="pricing-close"
+                id="closePricing"
+                aria-label="Тарифлар ойнасини ёпиш"
+                autofocus
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="pricing-content">
+
+            <div class="pricing-heading">
+
+                <div class="pricing-ornament" aria-hidden="true">
+                    ۞
+                </div>
+
+                <h2 id="pricingTitle">
+                    Ўзингизга мос тарифни танланг
+                </h2>
+
+                <p id="pricingDescription">
+                    Илм олиш ва мутолаа учун қўшимча имкониятлар
+                </p>
+
+                <p class="pricing-demo">
+                    Тарифлар намунавий режимда.
+                    Ҳозирча тўлов ечилмайди.
+                </p>
+
+            </div>
+
+            <div class="pricing-grid">
+
+                <!-- БЕПУЛ ТАРИФ -->
+
+                <article class="price-card">
+
+                    <div class="price-symbol" aria-hidden="true">
+                        ◇
+                    </div>
+
+                    <h3>Бепул</h3>
+
+                    <div class="price">
+
+                        <strong>$0</strong>
+
+                        <span>/ доимий</span>
+
+                    </div>
+
+                    <p class="price-description">
+                        Кундалик фойдаланиш учун
+                    </p>
+
+                    <ul class="feature-list">
+
+                        <li>Қуръони Карим мутолааси</li>
+
+                        <li>Намоз вақтлари</li>
+
+                        <li>Фатволар ва янгиликлар</li>
+
+                        <li>Ҳижрий тақвим</li>
+
+                        <li>Сараланган материаллар</li>
+
+                        <li>Сунъий интеллект орқали қидирув</li>
+
+                    </ul>
+
+                    <button
+                        type="button"
+                        class="plan-button outline-button"
+                        data-plan="free"
+                        aria-pressed="false"
+                    >
+                        Бепул давом этиш
+                    </button>
+
+                </article>
+
+                <!-- ОЙЛИК ТАРИФ -->
+
+                <article class="price-card featured-plan">
+
+                    <div class="plan-badge">
+                        3 КУН БЕПУЛ СИНОВ
+                    </div>
+
+                    <div class="price-symbol" aria-hidden="true">
+                        ✧
+                    </div>
+
+                    <h3>Ойлик</h3>
+
+                    <div class="price">
+
+                        <strong>$1</strong>
+
+                        <span>/ ойига</span>
+
+                    </div>
+
+                    <p class="price-description">
+                        Қўшимча ақлли имкониятлар
+                    </p>
+
+                    <ul class="feature-list">
+
+                        <li>Бепул тарифдаги имкониятлар</li>
+
+                        <li>Кенгайтирилган ақлли қидирув</li>
+
+                        <li>Манбали фиқҳий маълумотлар</li>
+
+                        <li>Фатволарнинг қисқа мазмуни</li>
+
+                        <li>Сунъий интеллект ёрдамчиси</li>
+
+                        <li>3 кунлик бепул синов</li>
+
+                    </ul>
+
+                    <button
+                        type="button"
+                        class="plan-button filled-button"
+                        data-plan="monthly"
+                        aria-pressed="false"
+                    >
+                        3 кунлик синовни танлаш
+                    </button>
+
+                </article>
+
+                <!-- ЙИЛЛИК ТАРИФ -->
+
+                <article class="price-card annual-plan">
+
+                    <div class="plan-badge gold-badge">
+                        $2 ТЕЖАНГ
+                    </div>
+
+                    <div class="price-symbol" aria-hidden="true">
+                        ✦
+                    </div>
+
+                    <h3>Йиллик</h3>
+
+                    <div class="price">
+
+                        <strong>$10</strong>
+
+                        <span>/ йилига</span>
+
+                    </div>
+
+                    <p class="price-description">
+                        Йил давомида қулай обуна
+                    </p>
+
+                    <ul class="feature-list">
+
+                        <li>Ойлик тарифдаги имкониятлар</li>
+
+                        <li>Сунъий интеллект ёрдамчиси</li>
+
+                        <li>Шахсий мутолаа режаси</li>
+
+                        <li>Мавзулар бўйича тавсиялар</li>
+
+                        <li>Шахсий билимлар тўплами</li>
+
+                        <li>Йилига 2 доллар тежамкорлик</li>
+
+                    </ul>
+
+                    <button
+                        type="button"
+                        class="plan-button gold-button"
+                        data-plan="annual"
+                        aria-pressed="false"
+                    >
+                        Йиллик тарифни танлаш
+                    </button>
+
+                </article>
+
+            </div>
+
+            <div
+                class="pricing-status"
+                id="pricingStatus"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <p class="pricing-note">
+                Кўрсатилган имкониятлар режалаштирилган.
+                Сунъий интеллект мустақил фатво бермайди.
+            </p>
+
+            <button
+                type="button"
+                class="skip-button"
+                id="skipPricing"
+            >
+                Ҳозирча бепул давом этиш →
+            </button>
+
+        </div>
+
+    </dialog>
+
     <!-- БИЛДИРИШНОМА -->
 
     <div
@@ -899,6 +1128,241 @@
         aria-live="polite"
         hidden
     ></div>
+
+    <!-- =====================================
+         ТАРИФЛАР УЧУН JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+        (() => {
+
+            "use strict";
+
+            const modal = document.getElementById(
+                "pricingModal"
+            );
+
+            const closeButton = document.getElementById(
+                "closePricing"
+            );
+
+            const skipButton = document.getElementById(
+                "skipPricing"
+            );
+
+            const status = document.getElementById(
+                "pricingStatus"
+            );
+
+            const openButtons = document.querySelectorAll(
+                "[data-open-plans]"
+            );
+
+            const planButtons = modal.querySelectorAll(
+                "[data-plan]"
+            );
+
+            const sessionKey = "fiqh-media-pricing-shown-v2";
+
+            let automaticTimer;
+
+            function openPricing() {
+
+                clearTimeout(automaticTimer);
+
+                if (modal.open) {
+                    return;
+                }
+
+                if (document.querySelector("dialog[open]")) {
+                    return;
+                }
+
+                const mobileMenu = document.getElementById(
+                    "mobileMenu"
+                );
+
+                const menuButton = document.getElementById(
+                    "menuButton"
+                );
+
+                if (mobileMenu) {
+                    mobileMenu.hidden = true;
+                }
+
+                if (menuButton) {
+                    menuButton.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+                }
+
+                modal.showModal();
+
+                modal.scrollTop = 0;
+
+                document.body.classList.add(
+                    "pricing-open"
+                );
+
+                try {
+
+                    sessionStorage.setItem(
+                        sessionKey,
+                        "true"
+                    );
+
+                } catch {
+
+                    // Браузер хотираси чекланган бўлиши мумкин.
+
+                }
+
+            }
+
+            function closePricing() {
+
+                if (modal.open) {
+                    modal.close();
+                }
+
+            }
+
+            closeButton.addEventListener(
+                "click",
+                closePricing
+            );
+
+            skipButton.addEventListener(
+                "click",
+                closePricing
+            );
+
+            modal.addEventListener("close", () => {
+
+                document.body.classList.remove(
+                    "pricing-open"
+                );
+
+                status.textContent = "";
+
+                planButtons.forEach((button) => {
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        "false"
+                    );
+
+                });
+
+            });
+
+            openButtons.forEach((button) => {
+
+                button.addEventListener(
+                    "click",
+                    openPricing
+                );
+
+            });
+
+            planButtons.forEach((button) => {
+
+                button.addEventListener("click", () => {
+
+                    const plan = button.dataset.plan;
+
+                    planButtons.forEach((item) => {
+
+                        item.setAttribute(
+                            "aria-pressed",
+                            String(item === button)
+                        );
+
+                    });
+
+                    if (plan === "free") {
+
+                        closePricing();
+
+                        return;
+
+                    }
+
+                    if (plan === "monthly") {
+
+                        status.textContent =
+                            "Ойлик тариф танланди. "
+                            + "3 кунлик синов хизмати ҳали "
+                            + "серверга уланмаган. "
+                            + "Тўлов ечилмади.";
+
+                    }
+
+                    if (plan === "annual") {
+
+                        status.textContent =
+                            "Йиллик $10 тариф танланди. "
+                            + "Тўлов тизими ҳали уланмаган. "
+                            + "Тўлов ечилмади.";
+
+                    }
+
+                    status.scrollIntoView({
+                        block: "nearest"
+                    });
+
+                });
+
+            });
+
+            modal.addEventListener("click", (event) => {
+
+                if (event.target !== modal) {
+                    return;
+                }
+
+                const rect = modal.getBoundingClientRect();
+
+                const outside =
+                    event.clientX < rect.left ||
+                    event.clientX > rect.right ||
+                    event.clientY < rect.top ||
+                    event.clientY > rect.bottom;
+
+                if (outside) {
+                    closePricing();
+                }
+
+            });
+
+            let alreadyShown = false;
+
+            try {
+
+                alreadyShown =
+                    sessionStorage.getItem(sessionKey)
+                    === "true";
+
+            } catch {
+
+                alreadyShown = false;
+
+            }
+
+            if (!alreadyShown) {
+
+                automaticTimer = setTimeout(
+                    openPricing,
+                    900
+                );
+
+            }
+
+        })();
+
+    </script>
 
 </body>
 
