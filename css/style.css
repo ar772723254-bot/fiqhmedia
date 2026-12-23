@@ -1,9 +1,10 @@
 /* =====================================
    FIQH MEDIA EDUCATION
-   АСОСИЙ ДИЗАЙН СОЗЛАМАЛАРИ
+   АСОСИЙ РАНГЛАР
 ===================================== */
 
 :root {
+
     --background: #faf8f2;
     --surface: #ffffff;
     --surface-soft: #f5f3eb;
@@ -46,6 +47,7 @@
     --transition: 220ms ease;
 
     color-scheme: light;
+
 }
 
 
@@ -54,6 +56,7 @@
 ===================================== */
 
 body.dark-theme {
+
     --background: #152723;
     --surface: #1d332e;
     --surface-soft: #213b34;
@@ -75,6 +78,7 @@ body.dark-theme {
         0 8px 30px rgba(0, 0, 0, 0.12);
 
     color-scheme: dark;
+
 }
 
 
@@ -160,7 +164,7 @@ h2 {
 
 
 /* =====================================
-   ЮҚОРИ БОШҚАРУВ ПАНЕЛИ
+   ЮҚОРИ ПАНЕЛЬ
 ===================================== */
 
 .header {
@@ -176,7 +180,7 @@ h2 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 20px;
 }
 
 .logo {
@@ -194,11 +198,11 @@ h2 {
 .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
 }
 
 .nav-link {
-    padding: 10px 18px;
+    padding: 10px 15px;
     border-radius: 50px;
     font-size: 16px;
     font-weight: 500;
@@ -269,6 +273,22 @@ h2 {
     display: none;
 }
 
+.tariff-nav-button {
+    padding: 10px 18px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: var(--gold-light);
+    color: var(--gold-dark);
+    font-size: 15px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.tariff-nav-button:hover {
+    background: #876424;
+    color: #ffffff;
+}
+
 
 /* =====================================
    ҚИДИРУВ ПАНЕЛИ
@@ -313,10 +333,10 @@ h2 {
 }
 
 .search-results {
-    max-height: 45vh;
-    overflow-y: auto;
     display: grid;
     gap: 12px;
+    max-height: 45vh;
+    overflow-y: auto;
 }
 
 .search-results:not(:empty) {
@@ -330,7 +350,7 @@ h2 {
 
 
 /* =====================================
-   АСОСИЙ БАННЕР
+   ҚУРЪОНИ КАРИМ БАННЕРИ
 ===================================== */
 
 .hero {
@@ -450,11 +470,6 @@ h2 {
 .primary-button:hover svg {
     transform: translateX(4px);
 }
-
-
-/* =====================================
-   БАННЕРНИНГ ТУНГИ РЕЖИМИ
-===================================== */
 
 .dark-theme .hero-art {
     filter: brightness(0.7) saturate(0.75);
@@ -757,7 +772,7 @@ h2 {
 
 .services {
     margin-top: 60px;
-    margin-bottom: 70px;
+    margin-bottom: 45px;
 }
 
 .services-grid {
@@ -810,8 +825,446 @@ h2 {
 
 
 /* =====================================
+   ОБУНА БАННЕРИ
+===================================== */
+
+.subscription-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 65px;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    background: linear-gradient(
+        120deg,
+        var(--primary-light),
+        var(--surface-soft)
+    );
+}
+
+.subscription-banner h2 {
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.subscription-banner p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+
+/* =====================================
+   ТАРИФЛАР МОДАЛ ОЙНАСИ
+===================================== */
+
+body.pricing-open {
+    overflow: hidden;
+}
+
+.pricing-modal {
+    width: min(1080px, 94vw);
+    max-width: 94vw;
+    max-height: 92vh;
+    max-height: 92dvh;
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid var(--border);
+    border-radius: 28px;
+
+    background: var(--background);
+    color: var(--text);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    box-shadow:
+        0 30px 100px rgba(15, 52, 41, 0.26);
+}
+
+.pricing-modal[open] {
+    animation: pricing-appear 0.35s ease;
+}
+
+.pricing-modal::backdrop {
+    background: rgba(8, 35, 29, 0.56);
+    backdrop-filter: blur(7px);
+}
+
+@keyframes pricing-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+.pricing-top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    padding: 15px 28px;
+
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+.pricing-brand {
+    color: var(--primary);
+    font-family: var(--font-title);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.pricing-close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    background: var(--primary-light);
+
+    color: var(--primary);
+    font-size: 30px;
+    line-height: 1;
+
+    transition: var(--transition);
+}
+
+.pricing-close:hover {
+    background: #17594e;
+    color: #ffffff;
+    transform: rotate(90deg);
+}
+
+.pricing-content {
+    padding: 18px 32px 30px;
+}
+
+.pricing-heading {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.pricing-ornament {
+    color: var(--gold);
+    font-size: 35px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.pricing-heading h2 {
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: clamp(25px, 3vw, 36px);
+}
+
+.pricing-heading p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.pricing-heading .pricing-demo {
+    margin-top: 8px;
+    color: var(--gold-dark);
+    font-size: 13px;
+}
+
+
+/* =====================================
+   ТАРИФ КАРТОЧКАЛАРИ
+===================================== */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+.price-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 30px 23px 24px;
+
+    border: 1px solid var(--border);
+    border-radius: 23px;
+
+    background: var(--surface);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.price-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(23, 89, 78, 0.10);
+}
+
+.price-card.featured-plan {
+    background: var(--primary-light);
+    border: 2px solid var(--primary);
+
+    box-shadow:
+        0 12px 32px rgba(23, 89, 78, 0.10);
+}
+
+.price-card.annual-plan {
+    border: 1px solid var(--gold);
+}
+
+.plan-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 6px 14px;
+
+    border-radius: 30px;
+
+    background: #17594e;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+
+    white-space: nowrap;
+}
+
+.gold-badge {
+    background: #876424;
+    color: #ffffff;
+}
+
+.price-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 14px;
+
+    border-radius: 15px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 28px;
+}
+
+.featured-plan .price-symbol {
+    background: var(--surface);
+}
+
+.annual-plan .price-symbol {
+    background: var(--gold-light);
+    color: var(--gold-dark);
+}
+
+.price-card h3 {
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 8px;
+}
+
+.price strong {
+    color: var(--primary);
+    font-size: 47px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+.annual-plan .price strong {
+    color: var(--gold-dark);
+}
+
+.price span {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.price-description {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.feature-list {
+    display: grid;
+    gap: 13px;
+    margin-bottom: 25px;
+    list-style: none;
+}
+
+.feature-list li {
+    position: relative;
+    padding-left: 25px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.feature-list li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    content: "✓";
+
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.annual-plan .feature-list li::before {
+    color: var(--gold-dark);
+}
+
+
+/* =====================================
+   ТАРИФ ТАНЛАШ ТУГМАЛАРИ
+===================================== */
+
+.plan-button {
+    width: 100%;
+    min-height: 52px;
+
+    margin-top: auto;
+    padding: 13px 12px;
+
+    border-radius: 15px;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    transition: var(--transition);
+}
+
+.plan-button:hover {
+    transform: translateY(-2px);
+}
+
+.plan-button[aria-pressed="true"] {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.outline-button {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+
+.outline-button:hover {
+    background: #17594e;
+    color: #ffffff;
+}
+
+.filled-button {
+    background: #17594e;
+    color: #ffffff;
+
+    box-shadow:
+        0 6px 16px rgba(23, 89, 78, 0.18);
+}
+
+.filled-button:hover {
+    background: #10483f;
+}
+
+.gold-button {
+    background: #876424;
+    color: #ffffff;
+}
+
+.gold-button:hover {
+    background: #70501c;
+}
+
+.pricing-status:not(:empty) {
+    margin-top: 25px;
+    padding: 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.pricing-note {
+    margin-top: 24px;
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.skip-button {
+    display: block;
+    margin: 12px auto 0;
+    padding: 12px 18px;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.skip-button:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
    САҲИФАНИНГ ПАСТКИ ҚИСМИ
-   FIQH MEDIA EDUCATION
 ===================================== */
 
 .footer {
@@ -847,13 +1300,12 @@ h2 {
     font-size: 15px;
     font-weight: 500;
     letter-spacing: 0.3px;
-    line-height: 1.6;
     text-align: center;
 }
 
 
 /* =====================================
-   МОДАЛ ОЙНА
+   АСОСИЙ МОДАЛ ОЙНА
 ===================================== */
 
 .modal {
@@ -928,16 +1380,24 @@ h2 {
     z-index: 500;
     bottom: 30px;
     left: 50%;
+
     width: max-content;
     max-width: 90%;
+
     padding: 14px 24px;
+
     transform: translateX(-50%);
+
     border-radius: 50px;
+
     background: #17594e;
     color: #ffffff;
+
     box-shadow: var(--shadow);
+
     font-size: 15px;
     text-align: center;
+
     animation: toast-in 220ms ease;
 }
 
@@ -960,14 +1420,14 @@ h2 {
    ПЛАНШЕТЛАР
 ===================================== */
 
-@media (max-width: 1050px) {
+@media (max-width: 1100px) {
 
     .desktop-nav {
         gap: 2px;
     }
 
     .nav-link {
-        padding: 9px 11px;
+        padding: 9px 9px;
         font-size: 14px;
     }
 
@@ -992,6 +1452,23 @@ h2 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .tariff-nav-button {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    .pricing-content {
+        padding: 18px 20px 25px;
+    }
+
+    .pricing-grid {
+        gap: 14px;
+    }
+
+    .price-card {
+        padding: 27px 17px 20px;
+    }
+
 }
 
 
@@ -999,7 +1476,7 @@ h2 {
    МОБИЛ ҚУРИЛМАЛАР
 ===================================== */
 
-@media (max-width: 850px) {
+@media (max-width: 950px) {
 
     :root {
         --header-height: 72px;
@@ -1045,6 +1522,11 @@ h2 {
 
     .mobile-menu a:hover {
         background: var(--primary-light);
+    }
+
+    .mobile-menu .tariff-nav-button {
+        margin-top: 8px;
+        padding: 13px;
     }
 
     .hero {
@@ -1103,12 +1585,17 @@ h2 {
         flex-direction: column;
         align-items: center;
         justify-content: center;
+
         gap: 4px;
+
         min-width: 0;
         min-height: 56px;
+
         padding: 7px 2px;
+
         border-radius: 15px;
         color: var(--text-muted);
+
         font-size: 11px;
         transition: var(--transition);
     }
@@ -1121,6 +1608,92 @@ h2 {
     .toast {
         bottom:
             calc(95px + env(safe-area-inset-bottom));
+    }
+
+}
+
+
+/* =====================================
+   МОБИЛ ТАРИФЛАР ОЙНАСИ
+===================================== */
+
+@media (max-width: 780px) {
+
+    .pricing-modal {
+        width: 94vw;
+        max-height: 92vh;
+        max-height: 92dvh;
+        border-radius: 23px;
+    }
+
+    .pricing-top {
+        padding: 12px 17px;
+    }
+
+    .pricing-brand {
+        font-size: 19px;
+    }
+
+    .pricing-close {
+        width: 44px;
+        height: 44px;
+        font-size: 27px;
+    }
+
+    .pricing-content {
+        padding: 15px 18px 25px;
+    }
+
+    .pricing-heading {
+        margin-bottom: 28px;
+    }
+
+    .pricing-heading h2 {
+        font-size: 26px;
+    }
+
+    .pricing-heading p {
+        font-size: 14px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .price-card {
+        padding: 24px 20px;
+    }
+
+    .price-card:hover {
+        transform: none;
+    }
+
+    .price-card h3 {
+        font-size: 24px;
+    }
+
+    .price strong {
+        font-size: 42px;
+    }
+
+    .feature-list {
+        gap: 10px;
+    }
+
+    .feature-list li {
+        font-size: 15px;
+    }
+
+    .plan-button {
+        min-height: 50px;
+        font-size: 15px;
+    }
+
+    .subscription-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 26px;
     }
 
 }
@@ -1310,7 +1883,7 @@ h2 {
 
     .services {
         margin-top: 45px;
-        margin-bottom: 45px;
+        margin-bottom: 35px;
     }
 
     .services-grid {
@@ -1339,7 +1912,19 @@ h2 {
         overflow-wrap: anywhere;
     }
 
-    /* МОБИЛ ПАСТКИ ҚИСМ */
+    .subscription-banner {
+        margin-bottom: 40px;
+        padding: 22px;
+        gap: 18px;
+    }
+
+    .subscription-banner h2 {
+        font-size: 23px;
+    }
+
+    .subscription-banner .primary-button {
+        width: 100%;
+    }
 
     .footer {
         padding: 28px 0;
@@ -1377,6 +1962,22 @@ h2 {
         font-size: 23px;
     }
 
+    .pricing-brand {
+        font-size: 17px;
+    }
+
+    .pricing-heading h2 {
+        font-size: 23px;
+    }
+
+    .pricing-ornament {
+        font-size: 28px;
+    }
+
+    .pricing-note {
+        font-size: 12px;
+    }
+
 }
 
 
@@ -1392,6 +1993,7 @@ h2 {
 
     .logo svg {
         width: 32px;
+        height: 32px;
     }
 
     .icon-button {
@@ -1412,6 +2014,26 @@ h2 {
 
     .footer .copyright {
         font-size: 12px;
+    }
+
+    .pricing-content {
+        padding: 12px;
+    }
+
+    .pricing-brand {
+        font-size: 16px;
+    }
+
+    .pricing-heading h2 {
+        font-size: 21px;
+    }
+
+    .price-card {
+        padding: 22px 15px;
+    }
+
+    .feature-list li {
+        font-size: 14px;
     }
 
 }
