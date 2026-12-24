@@ -7,7 +7,7 @@
 
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     >
 
     <meta
@@ -19,37 +19,47 @@
 
     <title>Fiqh Media Education</title>
 
-    <!-- АСОСИЙ ДИЗАЙН -->
+    <!-- CSS VERSION 3.1 -->
 
-    <link rel="stylesheet" href="css/style.css">
+    <link
+        rel="stylesheet"
+        href="css/style.css?v=3.1"
+    >
 
-    <!-- АСОСИЙ JAVASCRIPT -->
+    <!-- JAVASCRIPT VERSION 3.1 -->
 
-    <script src="js/app.js" defer></script>
+    <script
+        src="js/app.js?v=3.1"
+        defer
+    ></script>
 
-    <!-- ҚУРЪОНИ КАРИМ МАЪЛУМОТЛАРИ -->
+    <script
+        src="js/verses.js?v=3.1"
+        defer
+    ></script>
 
-    <script src="js/verses.js" defer></script>
-
-    <!-- ҚУРЪОН МУТОЛААСИ -->
-
-    <script src="js/reader.js" defer></script>
+    <script
+        src="js/reader.js?v=3.1"
+        defer
+    ></script>
 
 </head>
 
 <body>
 
     <!-- =====================================
-         ЮҚОРИ БОШҚАРУВ ПАНЕЛИ
+         ЮҚОРИ МЕНЮ
     ====================================== -->
 
     <header class="header">
 
         <div class="container header-inner">
 
-            <!-- ЛОГОТИП -->
-
-            <a href="#home" class="logo" aria-label="Fiqh Media">
+            <a
+                href="#home"
+                class="logo"
+                aria-label="Fiqh Media"
+            >
 
                 <svg
                     width="52"
@@ -60,33 +70,28 @@
                 >
 
                     <path
-                        d="M32 8 C16 16 16 29 32 40
-                           C48 29 48 16 32 8Z"
+                        d="M32 8 C16 16 16 29 32 40 C48 29 48 16 32 8Z"
                         fill="#B58B42"
                     />
 
                     <path
-                        d="M32 45 Q20 29 5 32
-                           V48 Q20 45 32 55Z"
+                        d="M32 45 Q20 29 5 32 V48 Q20 45 32 55Z"
                         fill="#17594E"
                     />
 
                     <path
-                        d="M32 45 Q44 29 59 32
-                           V48 Q44 45 32 55Z"
+                        d="M32 45 Q44 29 59 32 V48 Q44 45 32 55Z"
                         fill="#17594E"
                     />
 
                     <path
-                        d="M32 45 Q20 20 10 24
-                           Q10 32 14 35"
+                        d="M32 45 Q20 20 10 24 Q10 32 14 35"
                         stroke="#86A99A"
                         stroke-width="3"
                     />
 
                     <path
-                        d="M32 45 Q44 20 54 24
-                           Q54 32 50 35"
+                        d="M32 45 Q44 20 54 24 Q54 32 50 35"
                         stroke="#86A99A"
                         stroke-width="3"
                     />
@@ -97,7 +102,7 @@
 
             </a>
 
-            <!-- АСОСИЙ МЕНЮ -->
+            <!-- КОМПЬЮТЕР МЕНЮСИ -->
 
             <nav
                 class="desktop-nav"
@@ -135,8 +140,6 @@
 
             <div class="header-actions">
 
-                <!-- ҚИДИРУВ -->
-
                 <button
                     type="button"
                     class="icon-button"
@@ -144,21 +147,15 @@
                     aria-label="Қидирув"
                 >
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-
-                        <circle
-                            cx="10.5"
-                            cy="10.5"
-                            r="7.5"
-                        />
-
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle cx="10.5" cy="10.5" r="7.5"/>
                         <path d="M16 16L22 22"/>
-
                     </svg>
 
                 </button>
-
-                <!-- САРАЛАНГАНЛАР -->
 
                 <button
                     type="button"
@@ -167,17 +164,18 @@
                     aria-label="Сараланганлар"
                 >
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
                         <path d="M6 3H18V21L12 17L6 21Z"/>
-
                     </svg>
 
-                    <span id="bookmarkCount" hidden>0</span>
+                    <span id="bookmarkCount" hidden>
+                        0
+                    </span>
 
                 </button>
-
-                <!-- ТУНГИ РЕЖИМ -->
 
                 <button
                     type="button"
@@ -187,18 +185,16 @@
                     aria-pressed="false"
                 >
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
                         <path
-                            d="M20 14A9 9 0 0 1 10 4
-                               A9 9 0 1 0 20 14Z"
+                            d="M20 14A9 9 0 0 1 10 4 A9 9 0 1 0 20 14Z"
                         />
-
                     </svg>
 
                 </button>
-
-                <!-- МОБИЛ МЕНЮ ТУГМАСИ -->
 
                 <button
                     type="button"
@@ -209,10 +205,11 @@
                     aria-controls="mobileMenu"
                 >
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
                         <path d="M3 6H21M3 12H21M3 18H21"/>
-
                     </svg>
 
                 </button>
@@ -316,9 +313,7 @@
 
     <main class="container" id="home">
 
-        <!-- =====================================
-             ҚУРЪОНИ КАРИМ БАННЕРИ
-        ====================================== -->
+        <!-- ҚУРЪОНИ КАРИМ -->
 
         <section class="hero" id="quran">
 
@@ -355,19 +350,18 @@
 
                     Ўқишни бошлаш
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-
-                        <path
-                            d="M4 12H20M14 6L20 12L14 18"
-                        />
-
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="M4 12H20M14 6L20 12L14 18"/>
                     </svg>
 
                 </button>
 
             </div>
 
-            <!-- МАСЖИД ВА ТАБИАТ МАНЗАРАСИ -->
+            <!-- МАСЖИД ТАСВИРИ -->
 
             <div class="hero-art" aria-hidden="true">
 
@@ -420,15 +414,11 @@
 
                     </defs>
 
-                    <!-- ОСМОН -->
-
                     <rect
                         width="800"
                         height="420"
                         fill="url(#sky)"
                     />
-
-                    <!-- ҚУЁШ -->
 
                     <circle
                         cx="550"
@@ -437,27 +427,23 @@
                         fill="#FFF4D6"
                     />
 
-                    <!-- ТОҒЛАР -->
-
                     <path
                         d="M0 220L110 135L220 190L360 95
-                           L470 155L610 110L800 190V420H0Z"
+                        L470 155L610 110L800 190V420H0Z"
                         fill="#C3D5CA"
                     />
 
                     <path
                         d="M0 270Q170 200 300 230
-                           T560 185T800 200V420H0Z"
+                        T560 185T800 200V420H0Z"
                         fill="#A1BFA8"
                     />
 
                     <path
                         d="M0 330Q180 250 360 305
-                           T800 230V420H0Z"
+                        T800 230V420H0Z"
                         fill="#78A08A"
                     />
-
-                    <!-- МАСЖИД БИНОСИ -->
 
                     <g fill="#EAD9B7">
 
@@ -492,31 +478,21 @@
 
                     </g>
 
-                    <!-- ГУМБАЗ -->
-
                     <path
-                        d="M515 210
-                           C515 165 570 150 582 115
-                           C595 150 650 165 650 210Z"
+                        d="M515 210 C515 165 570 150 582 115
+                        C595 150 650 165 650 210Z"
                         fill="url(#dome)"
                     />
-
-                    <!-- МИНОРА -->
 
                     <path
                         d="M700 125L715 85L730 125Z"
                         fill="#17594E"
                     />
 
-                    <!-- КИРИШ ЭШИГИ -->
-
                     <path
-                        d="M555 360V295
-                           Q582 250 610 295V360Z"
+                        d="M555 360V295 Q582 250 610 295V360Z"
                         fill="#326F64"
                     />
-
-                    <!-- ДЕРАЗАЛАР -->
 
                     <g fill="#39796B">
 
@@ -530,51 +506,27 @@
 
                     </g>
 
-                    <!-- ДАРАХТЛАР -->
-
                     <g fill="#326B55">
 
-                        <ellipse
-                            cx="442"
-                            cy="296"
-                            rx="17"
-                            ry="73"
-                        />
+                        <ellipse cx="442" cy="296" rx="17" ry="73"/>
 
-                        <ellipse
-                            cx="460"
-                            cy="320"
-                            rx="15"
-                            ry="55"
-                        />
+                        <ellipse cx="460" cy="320" rx="15" ry="55"/>
 
-                        <ellipse
-                            cx="755"
-                            cy="290"
-                            rx="19"
-                            ry="81"
-                        />
+                        <ellipse cx="755" cy="290" rx="19" ry="81"/>
 
-                        <ellipse
-                            cx="783"
-                            cy="310"
-                            rx="14"
-                            ry="64"
-                        />
+                        <ellipse cx="783" cy="310" rx="14" ry="64"/>
 
                     </g>
 
-                    <!-- ЯШИЛ АДИРЛАР -->
-
                     <path
                         d="M0 380Q250 315 470 358
-                           T800 330V420H0Z"
+                        T800 330V420H0Z"
                         fill="#497D61"
                     />
 
                     <path
                         d="M0 408Q310 345 520 390
-                           T800 365V420H0Z"
+                        T800 365V420H0Z"
                         fill="#34694F"
                     />
 
@@ -606,22 +558,19 @@
 
                 </div>
 
-                <!-- ШАҲАР ТАНЛАШ -->
-
                 <div class="location-box">
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
 
                         <path
                             d="M20 10C20 16 12 22 12 22
-                               S4 16 4 10A8 8 0 1 1 20 10Z"
+                            S4 16 4 10A8 8 0 1 1 20 10Z"
                         />
 
-                        <circle
-                            cx="12"
-                            cy="10"
-                            r="2.5"
-                        />
+                        <circle cx="12" cy="10" r="2.5"/>
 
                     </svg>
 
@@ -666,8 +615,6 @@
 
             <div class="prayer-grid">
 
-                <!-- ЖУМА -->
-
                 <article class="prayer-card friday">
 
                     <span class="prayer-icon" aria-hidden="true">
@@ -676,13 +623,9 @@
 
                     <h3>Жума</h3>
 
-                    <strong id="jumaTime">
-                        —:—
-                    </strong>
+                    <strong id="jumaTime">—:—</strong>
 
                 </article>
-
-                <!-- БОМДОД -->
 
                 <article class="prayer-card">
 
@@ -692,13 +635,9 @@
 
                     <h3>Бомдод</h3>
 
-                    <strong id="fajrTime">
-                        —:—
-                    </strong>
+                    <strong id="fajrTime">—:—</strong>
 
                 </article>
-
-                <!-- ПЕШИН -->
 
                 <article class="prayer-card">
 
@@ -708,13 +647,9 @@
 
                     <h3>Пешин</h3>
 
-                    <strong id="dhuhrTime">
-                        —:—
-                    </strong>
+                    <strong id="dhuhrTime">—:—</strong>
 
                 </article>
-
-                <!-- АСР -->
 
                 <article class="prayer-card">
 
@@ -724,13 +659,9 @@
 
                     <h3>Аср</h3>
 
-                    <strong id="asrTime">
-                        —:—
-                    </strong>
+                    <strong id="asrTime">—:—</strong>
 
                 </article>
-
-                <!-- ШОМ -->
 
                 <article class="prayer-card">
 
@@ -740,13 +671,9 @@
 
                     <h3>Шом</h3>
 
-                    <strong id="maghribTime">
-                        —:—
-                    </strong>
+                    <strong id="maghribTime">—:—</strong>
 
                 </article>
-
-                <!-- ХУФТОН -->
 
                 <article class="prayer-card">
 
@@ -756,9 +683,7 @@
 
                     <h3>Хуфтон</h3>
 
-                    <strong id="ishaTime">
-                        —:—
-                    </strong>
+                    <strong id="ishaTime">—:—</strong>
 
                 </article>
 
@@ -776,15 +701,11 @@
 
         <div class="content-grid">
 
-            <!-- ФАТВОЛАР -->
-
             <section class="content-section" id="fatwas">
 
                 <div class="section-heading">
 
-                    <h2>
-                        Фатволар
-                    </h2>
+                    <h2>Фатволар</h2>
 
                     <a
                         href="https://fatvo.uz/"
@@ -797,9 +718,7 @@
                 </div>
 
                 <div class="gold-divider" aria-hidden="true">
-
                     <span>۞</span>
-
                 </div>
 
                 <p class="demo-label">
@@ -813,15 +732,11 @@
 
             </section>
 
-            <!-- ЯНГИЛИКЛАР -->
-
             <section class="content-section" id="news">
 
                 <div class="section-heading">
 
-                    <h2>
-                        Янгиликлар
-                    </h2>
+                    <h2>Янгиликлар</h2>
 
                     <a
                         href="https://muslim.uz/"
@@ -834,9 +749,7 @@
                 </div>
 
                 <div class="gold-divider" aria-hidden="true">
-
                     <span>۞</span>
-
                 </div>
 
                 <p class="demo-label">
@@ -859,16 +772,10 @@
         <section class="services" id="services">
 
             <div class="section-heading">
-
-                <h2>
-                    Фойдали хизматлар
-                </h2>
-
+                <h2>Фойдали хизматлар</h2>
             </div>
 
             <div class="services-grid">
-
-                <!-- ҲИЖРИЙ ТАҚВИМ -->
 
                 <button
                     type="button"
@@ -876,13 +783,9 @@
                     id="calendarButton"
                 >
 
-                    <span aria-hidden="true">
-                        ☷
-                    </span>
+                    <span aria-hidden="true">☷</span>
 
-                    <strong>
-                        Ҳижрий тақвим
-                    </strong>
+                    <strong>Ҳижрий тақвим</strong>
 
                     <small id="hijriDate">
                         Санани кўриш
@@ -890,21 +793,15 @@
 
                 </button>
 
-                <!-- ҚИБЛА -->
-
                 <button
                     type="button"
                     class="service-card"
                     id="qiblaButton"
                 >
 
-                    <span aria-hidden="true">
-                        ⌖
-                    </span>
+                    <span aria-hidden="true">⌖</span>
 
-                    <strong>
-                        Қибла
-                    </strong>
+                    <strong>Қибла</strong>
 
                     <small>
                         Йўналишни аниқлаш
@@ -912,21 +809,15 @@
 
                 </button>
 
-                <!-- САРАЛАНГАНЛАР -->
-
                 <button
                     type="button"
                     class="service-card"
                     id="savedButton"
                 >
 
-                    <span aria-hidden="true">
-                        ☆
-                    </span>
+                    <span aria-hidden="true">☆</span>
 
-                    <strong>
-                        Сараланганлар
-                    </strong>
+                    <strong>Сараланганлар</strong>
 
                     <small>
                         Сақланган материаллар
@@ -934,21 +825,15 @@
 
                 </button>
 
-                <!-- ЎҚИШ ТАРИХИ -->
-
                 <button
                     type="button"
                     class="service-card"
                     id="historyButton"
                 >
 
-                    <span aria-hidden="true">
-                        ◷
-                    </span>
+                    <span aria-hidden="true">◷</span>
 
-                    <strong>
-                        Ўқиш тарихи
-                    </strong>
+                    <strong>Ўқиш тарихи</strong>
 
                     <small>
                         Охирги мутолаалар
@@ -961,16 +846,14 @@
         </section>
 
         <!-- =====================================
-             ТАРИФЛАР БАННЕРИ
+             ОБУНА БАННЕРИ
         ====================================== -->
 
         <section class="subscription-banner">
 
             <div>
 
-                <h2>
-                    Fiqh Media Education
-                </h2>
+                <h2>Fiqh Media Education</h2>
 
                 <p>
                     Сунъий интеллект имкониятлари билан танишинг.
@@ -1001,9 +884,7 @@
 
             <div class="footer-brand">
 
-                <strong>
-                    Fiqh Media
-                </strong>
+                <strong>Fiqh Media</strong>
 
                 <p>
                     Илм, сокинлик ва маърифат.
@@ -1017,14 +898,12 @@
 
         </div>
 
-        <span id="currentYear" hidden>
-            2026
-        </span>
+        <span id="currentYear" hidden>2026</span>
 
     </footer>
 
     <!-- =====================================
-         МОБИЛ ПАСТКИ НАВИГАЦИЯ
+         ТЕЛЕФОН УЧУН ПАСТКИ МЕНЮ
     ====================================== -->
 
     <nav
@@ -1032,86 +911,56 @@
         aria-label="Пастки навигация"
     >
 
-        <!-- БОШ САҲИФА -->
-
         <a href="#home" class="bottom-link active">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
-
-                <path
-                    d="M3 10L12 3L21 10V21H15V14H9V21H3Z"
-                />
-
+                <path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>
             </svg>
 
             <span>Асосий</span>
 
         </a>
 
-        <!-- ҚУРЪОН -->
-
         <a href="#quran" class="bottom-link">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
-
                 <path
                     d="M12 6Q7 3 2 5V19Q7 17 12 20
-                       Q17 17 22 19V5Q17 3 12 6V20"
+                    Q17 17 22 19V5Q17 3 12 6V20"
                 />
-
             </svg>
 
             <span>Қуръон</span>
 
         </a>
 
-        <!-- ФАТВОЛАР -->
-
         <a href="#fatwas" class="bottom-link">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
-
-                <path
-                    d="M4 4H20V17H9L4 21Z
-                       M8 8H16M8 12H14"
-                />
-
+                <path d="M4 4H20V17H9L4 21Z M8 8H16M8 12H14"/>
             </svg>
 
             <span>Фатволар</span>
 
         </a>
 
-        <!-- ЯНГИЛИКЛАР -->
-
         <a href="#news" class="bottom-link">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
-
-                <path
-                    d="M3 4H21V20H3Z
-                       M7 8H17M7 12H17M7 16H13"
-                />
-
+                <path d="M3 4H21V20H3Z M7 8H17M7 12H17M7 16H13"/>
             </svg>
 
             <span>Хабарлар</span>
 
         </a>
 
-        <!-- ХИЗМАТЛАР -->
-
         <a href="#services" class="bottom-link">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
-
                 <path
-                    d="M3 3H10V10H3Z
-                       M14 3H21V10H14Z
-                       M3 14H10V21H3Z
-                       M14 14H21V21H14Z"
+                    d="M3 3H10V10H3Z M14 3H21V10H14Z
+                    M3 14H10V21H3Z M14 14H21V21H14Z"
                 />
-
             </svg>
 
             <span>Хизматлар</span>
@@ -1121,7 +970,7 @@
     </nav>
 
     <!-- =====================================
-         АСОСИЙ МАЪЛУМОТ ОЙНАСИ
+         МАЪЛУМОТ ОЙНАСИ
     ====================================== -->
 
     <dialog
@@ -1155,7 +1004,7 @@
     </dialog>
 
     <!-- =====================================
-         ТАРИФЛАР МОДАЛ ОЙНАСИ
+         ТАРИФЛАР ОЙНАСИ
     ====================================== -->
 
     <dialog
@@ -1165,14 +1014,10 @@
         aria-describedby="pricingDescription"
     >
 
-        <!-- ТАРИФЛАР САРЛАВҲАСИ -->
-
         <div class="pricing-top">
 
             <div class="pricing-brand">
-
                 Fiqh Media Education
-
             </div>
 
             <button
@@ -1199,31 +1044,23 @@
                 </div>
 
                 <h2 id="pricingTitle">
-
                     Ўзингизга мос тарифни танланг
-
                 </h2>
 
                 <p id="pricingDescription">
-
                     Илм олиш ва мутолаа учун қўшимча имкониятлар
-
                 </p>
 
                 <p class="pricing-demo">
-
                     Тарифлар намунавий режимда.
                     Ҳозирча тўлов ечилмайди.
-
                 </p>
 
             </div>
 
             <div class="pricing-grid">
 
-                <!-- =====================================
-                     1-ТАРИФ — БЕПУЛ
-                ====================================== -->
+                <!-- БЕПУЛ ТАРИФ -->
 
                 <article class="price-card">
 
@@ -1231,9 +1068,7 @@
                         ◇
                     </div>
 
-                    <h3>
-                        Бепул
-                    </h3>
+                    <h3>Бепул</h3>
 
                     <div class="price">
 
@@ -1244,36 +1079,22 @@
                     </div>
 
                     <p class="price-description">
-
                         Кундалик фойдаланиш учун
-
                     </p>
 
                     <ul class="feature-list">
 
-                        <li>
-                            Қуръони Карим мутолааси
-                        </li>
+                        <li>Қуръони Карим мутолааси</li>
 
-                        <li>
-                            Намоз вақтлари
-                        </li>
+                        <li>Намоз вақтлари</li>
 
-                        <li>
-                            Фатволар ва янгиликлар
-                        </li>
+                        <li>Фатволар ва янгиликлар</li>
 
-                        <li>
-                            Ҳижрий тақвим
-                        </li>
+                        <li>Ҳижрий тақвим</li>
 
-                        <li>
-                            Сараланган материаллар
-                        </li>
+                        <li>Сараланган материаллар</li>
 
-                        <li>
-                            Сунъий интеллект орқали қидирув
-                        </li>
+                        <li>Сунъий интеллект орқали қидирув</li>
 
                     </ul>
 
@@ -1288,25 +1109,19 @@
 
                 </article>
 
-                <!-- =====================================
-                     2-ТАРИФ — ОЙЛИК
-                ====================================== -->
+                <!-- ОЙЛИК ТАРИФ -->
 
                 <article class="price-card featured-plan">
 
                     <div class="plan-badge">
-
                         3 КУН БЕПУЛ СИНОВ
-
                     </div>
 
                     <div class="price-symbol" aria-hidden="true">
                         ✧
                     </div>
 
-                    <h3>
-                        Ойлик
-                    </h3>
+                    <h3>Ойлик</h3>
 
                     <div class="price">
 
@@ -1317,36 +1132,22 @@
                     </div>
 
                     <p class="price-description">
-
                         Қўшимча ақлли имкониятлар
-
                     </p>
 
                     <ul class="feature-list">
 
-                        <li>
-                            Бепул тарифдаги имкониятлар
-                        </li>
+                        <li>Бепул тарифдаги имкониятлар</li>
 
-                        <li>
-                            Кенгайтирилган ақлли қидирув
-                        </li>
+                        <li>Кенгайтирилган ақлли қидирув</li>
 
-                        <li>
-                            Манбали фиқҳий маълумотлар
-                        </li>
+                        <li>Манбали фиқҳий маълумотлар</li>
 
-                        <li>
-                            Фатволарнинг қисқа мазмуни
-                        </li>
+                        <li>Фатволарнинг қисқа мазмуни</li>
 
-                        <li>
-                            Сунъий интеллект ёрдамчиси
-                        </li>
+                        <li>Сунъий интеллект ёрдамчиси</li>
 
-                        <li>
-                            3 кунлик бепул синов
-                        </li>
+                        <li>3 кунлик бепул синов</li>
 
                     </ul>
 
@@ -1361,25 +1162,19 @@
 
                 </article>
 
-                <!-- =====================================
-                     3-ТАРИФ — ЙИЛЛИК
-                ====================================== -->
+                <!-- ЙИЛЛИК ТАРИФ -->
 
                 <article class="price-card annual-plan">
 
                     <div class="plan-badge gold-badge">
-
                         $2 ТЕЖАНГ
-
                     </div>
 
                     <div class="price-symbol" aria-hidden="true">
                         ✦
                     </div>
 
-                    <h3>
-                        Йиллик
-                    </h3>
+                    <h3>Йиллик</h3>
 
                     <div class="price">
 
@@ -1390,36 +1185,22 @@
                     </div>
 
                     <p class="price-description">
-
                         Йил давомида қулай обуна
-
                     </p>
 
                     <ul class="feature-list">
 
-                        <li>
-                            Ойлик тарифдаги имкониятлар
-                        </li>
+                        <li>Ойлик тарифдаги имкониятлар</li>
 
-                        <li>
-                            Сунъий интеллект ёрдамчиси
-                        </li>
+                        <li>Сунъий интеллект ёрдамчиси</li>
 
-                        <li>
-                            Шахсий мутолаа режаси
-                        </li>
+                        <li>Шахсий мутолаа режаси</li>
 
-                        <li>
-                            Мавзулар бўйича тавсиялар
-                        </li>
+                        <li>Мавзулар бўйича тавсиялар</li>
 
-                        <li>
-                            Шахсий билимлар тўплами
-                        </li>
+                        <li>Шахсий билимлар тўплами</li>
 
-                        <li>
-                            Йилига 2 доллар тежамкорлик
-                        </li>
+                        <li>Йилига 2 доллар тежамкорлик</li>
 
                     </ul>
 
@@ -1436,8 +1217,6 @@
 
             </div>
 
-            <!-- ТАРИФ ТАНЛАШ НАТИЖАСИ -->
-
             <div
                 class="pricing-status"
                 id="pricingStatus"
@@ -1446,12 +1225,9 @@
             ></div>
 
             <p class="pricing-note">
-
                 Кўрсатилган имкониятларнинг айримлари
                 ишлаб чиқиш босқичида.
-
                 Сунъий интеллект мустақил фатво бермайди.
-
             </p>
 
             <button
@@ -1466,9 +1242,7 @@
 
     </dialog>
 
-    <!-- =====================================
-         БИЛДИРИШНОМА
-    ====================================== -->
+    <!-- ХАБАР БЕРИШ ОЙНАСИ -->
 
     <div
         class="toast"
@@ -1516,7 +1290,6 @@
 
             let automaticTimer;
 
-
             /* ТАРИФЛАР ОЙНАСИНИ ОЧИШ */
 
             function openPricing() {
@@ -1540,9 +1313,7 @@
                 );
 
                 if (mobileMenu) {
-
                     mobileMenu.hidden = true;
-
                 }
 
                 if (menuButton) {
@@ -1571,33 +1342,28 @@
 
                 } catch {
 
-                    // Хотира чекланган ҳолатда ҳам ойна ишлайди.
+                    // Браузер хотираси чекланган ҳолат.
 
                 }
 
             }
 
-
-            /* ТАРИФЛАР ОЙНАСИНИ ЁПИШ */
+            /* ОЙНАНИ ЁПИШ */
 
             function closePricing() {
 
                 if (modal.open) {
-
                     modal.close();
-
                 }
 
             }
 
-
-            /* Х ТУГМАСИ */
+            /* ЁПИШ ТУГМАСИ */
 
             closeButton.addEventListener(
                 "click",
                 closePricing
             );
-
 
             /* БЕПУЛ ДАВОМ ЭТИШ */
 
@@ -1605,7 +1371,6 @@
                 "click",
                 closePricing
             );
-
 
             /* ОЙНА ЁПИЛГАНДАН КЕЙИН */
 
@@ -1628,7 +1393,6 @@
 
             });
 
-
             /* ТАРИФЛАРНИ ҚАЙТА ОЧИШ */
 
             openButtons.forEach((button) => {
@@ -1639,7 +1403,6 @@
                 );
 
             });
-
 
             /* ТАРИФ ТАНЛАШ */
 
@@ -1658,7 +1421,6 @@
 
                     });
 
-
                     /* БЕПУЛ ТАРИФ */
 
                     if (plan === "free") {
@@ -1669,43 +1431,38 @@
 
                     }
 
-
                     /* ОЙЛИК ТАРИФ */
 
                     if (plan === "monthly") {
 
                         status.textContent =
-                            "Ойлик тариф танланди. "
-                            + "3 кунлик синов хизмати ҳали "
-                            + "серверга уланмаган. "
-                            + "Тўлов ечилмади.";
+                            "Ойлик тариф танланди. " +
+                            "3 кунлик синов хизмати ҳали " +
+                            "серверга уланмаган. " +
+                            "Тўлов ечилмади.";
 
                     }
-
 
                     /* ЙИЛЛИК ТАРИФ */
 
                     if (plan === "annual") {
 
                         status.textContent =
-                            "Йиллик $10 тариф танланди. "
-                            + "Тўлов тизими ҳали уланмаган. "
-                            + "Тўлов ечилмади.";
+                            "Йиллик $10 тариф танланди. " +
+                            "Тўлов тизими ҳали уланмаган. " +
+                            "Тўлов ечилмади.";
 
                     }
 
                     status.scrollIntoView({
-
                         block: "nearest"
-
                     });
 
                 });
 
             });
 
-
-            /* ОЙНАНИНГ ТАШҚАРИСИНИ БОСИБ ЁПИШ */
+            /* ОЙНА ТАШҚАРИСИНИ БОСИБ ЁПИШ */
 
             modal.addEventListener("click", (event) => {
 
@@ -1716,23 +1473,16 @@
                 const rect = modal.getBoundingClientRect();
 
                 const outside =
-
                     event.clientX < rect.left ||
-
                     event.clientX > rect.right ||
-
                     event.clientY < rect.top ||
-
                     event.clientY > rect.bottom;
 
                 if (outside) {
-
                     closePricing();
-
                 }
 
             });
-
 
             /* БИР СЕАНСДА БИР МАРТА КЎРСАТИШ */
 
@@ -1741,10 +1491,7 @@
             try {
 
                 alreadyShown =
-
-                    sessionStorage.getItem(sessionKey)
-
-                    === "true";
+                    sessionStorage.getItem(sessionKey) === "true";
 
             } catch {
 
@@ -1752,17 +1499,13 @@
 
             }
 
-
             /* АВТОМАТИК ОЧИЛИШ */
 
             if (!alreadyShown) {
 
                 automaticTimer = setTimeout(
-
                     openPricing,
-
                     900
-
                 );
 
             }
