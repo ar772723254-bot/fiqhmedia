@@ -1,7 +1,13 @@
 /* =========================================
    FIQH MEDIA EDUCATION
-   АСОСИЙ ДИЗАЙН
-   VERSION 2.0
+   STYLE.CSS
+   VERSION 3.0
+   МУСҲАФ ВА ТАРЖИМА ПАНЕЛИ
+========================================= */
+
+
+/* =========================================
+   01. АСОСИЙ РАНГЛАР ВА СОЗЛАМАЛАР
 ========================================= */
 
 :root {
@@ -22,6 +28,15 @@
     --gold-light: #f7eedb;
 
     --border: #e8dfd0;
+
+    --paper: #fffaf0;
+    --paper-dark: #f7efdc;
+
+    --quran-text: #192e28;
+    --quran-number: #926b27;
+
+    --quran-hover: #e6f1e7;
+    --quran-selected: #cfe9d9;
 
     --shadow:
         0 8px 30px rgba(36, 61, 56, 0.06);
@@ -51,8 +66,9 @@
     --font-arabic:
         "Amiri Quran",
         "Amiri",
-        "Traditional Arabic",
         "Noto Naskh Arabic",
+        "Traditional Arabic",
+        "Scheherazade New",
         serif;
 
     --transition: 220ms ease;
@@ -63,7 +79,7 @@
 
 
 /* =========================================
-   01. ТУНГИ РЕЖИМ
+   02. ТУНГИ РЕЖИМ
 ========================================= */
 
 body.dark-theme {
@@ -85,6 +101,15 @@ body.dark-theme {
 
     --border: #385249;
 
+    --paper: #192e29;
+    --paper-dark: #203a32;
+
+    --quran-text: #e6f0df;
+    --quran-number: #e1bf7c;
+
+    --quran-hover: #29483e;
+    --quran-selected: #356451;
+
     --shadow:
         0 8px 30px rgba(0, 0, 0, 0.12);
 
@@ -97,7 +122,7 @@ body.dark-theme {
 
 
 /* =========================================
-   02. УМУМИЙ СОЗЛАМАЛАР
+   03. УМУМИЙ СОЗЛАМАЛАР
 ========================================= */
 
 *,
@@ -165,8 +190,8 @@ button {
 
 button:disabled {
 
+    opacity: 0.5;
     cursor: not-allowed;
-    opacity: 0.55;
 
 }
 
@@ -239,13 +264,14 @@ p {
 
 
 /* =========================================
-   03. САҲИФАНИ СУРИШ ПАНЕЛИ
+   04. САҲИФАНИ СУРИШ ПАНЕЛИ
 ========================================= */
 
 html,
 .pricing-modal,
 .modal,
-#qr {
+#qr,
+#qrTranslationPanel {
 
     scrollbar-width: thin;
 
@@ -257,8 +283,8 @@ html,
 
 ::-webkit-scrollbar {
 
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
 
 }
 
@@ -283,7 +309,7 @@ html,
 
 
 /* =========================================
-   04. ЮҚОРИ БОШҚАРУВ ПАНЕЛИ
+   05. ЮҚОРИ БОШҚАРУВ ПАНЕЛИ
 ========================================= */
 
 .header {
@@ -314,14 +340,14 @@ html,
 
 
 /* =========================================
-   05. ЛОГОТИП
+   06. ЛОГОТИП
 ========================================= */
 
 .logo {
 
     display: inline-flex;
-
     align-items: center;
+
     gap: 12px;
 
     flex-shrink: 0;
@@ -367,7 +393,7 @@ html,
 
 
 /* =========================================
-   06. АСОСИЙ НАВИГАЦИЯ
+   07. АСОСИЙ НАВИГАЦИЯ
 ========================================= */
 
 .desktop-nav {
@@ -398,7 +424,6 @@ html,
 .nav-link.active {
 
     background: var(--primary-light);
-
     color: var(--primary);
 
 }
@@ -433,7 +458,6 @@ html,
 .icon-button:hover {
 
     background: var(--primary-light);
-
     color: var(--primary);
 
 }
@@ -498,7 +522,7 @@ html,
 
 
 /* =========================================
-   07. ТАРИФЛАР МЕНЮ ТУГМАСИ
+   08. ТАРИФЛАР МЕНЮ ТУГМАСИ
 ========================================= */
 
 .tariff-nav-button {
@@ -537,7 +561,7 @@ html,
 
 
 /* =========================================
-   08. ҚИДИРУВ ПАНЕЛИ
+   09. ҚИДИРУВ ПАНЕЛИ
 ========================================= */
 
 .search-panel {
@@ -659,7 +683,7 @@ html,
 
 
 /* =========================================
-   09. ҚУРЪОНИ КАРИМ БАННЕРИ
+   10. ҚУРЪОНИ КАРИМ БАННЕРИ
 ========================================= */
 
 .hero {
@@ -735,11 +759,6 @@ html,
     );
 
 }
-
-
-/* =========================================
-   10. БАННЕР БЕЗАКЛАРИ
-========================================= */
 
 .ornament {
 
@@ -964,11 +983,6 @@ html,
 
 }
 
-
-/* =========================================
-   14. ШАҲАР ТАНЛАШ
-========================================= */
-
 .location-box {
 
     display: flex;
@@ -1007,11 +1021,6 @@ html,
     font-weight: 600;
 
 }
-
-
-/* =========================================
-   15. НАМОЗ КАРТОЧКАЛАРИ
-========================================= */
 
 .prayer-grid {
 
@@ -1082,9 +1091,6 @@ html,
 
 }
 
-
-/* ЖУМА НАМОЗИ */
-
 .prayer-card.friday {
 
     background: var(--gold-light);
@@ -1099,18 +1105,10 @@ html,
 
 }
 
-.prayer-card.friday:hover {
-
-    border-color: var(--gold-dark);
-
-}
-
-
-/* НАВБАТДАГИ НАМОЗ */
-
 .prayer-card.current {
 
     background: #17594e;
+
     color: #ffffff;
 
 }
@@ -1141,7 +1139,7 @@ html,
 
 
 /* =========================================
-   16. ФАТВОЛАР ВА ЯНГИЛИКЛАР
+   14. ФАТВОЛАР ВА ЯНГИЛИКЛАР
 ========================================= */
 
 .content-grid {
@@ -1179,11 +1177,10 @@ html,
     color: var(--primary);
 
     font-size: 14px;
+
     font-weight: 600;
 
     white-space: nowrap;
-
-    transition: var(--transition);
 
 }
 
@@ -1198,7 +1195,6 @@ html,
 .gold-divider {
 
     display: flex;
-
     align-items: center;
 
     gap: 12px;
@@ -1238,7 +1234,7 @@ html,
 
 
 /* =========================================
-   17. МАҚОЛА КАРТОЧКАЛАРИ
+   15. МАҚОЛА КАРТОЧКАЛАРИ
 ========================================= */
 
 .article-list {
@@ -1252,7 +1248,6 @@ html,
 .article-card {
 
     display: flex;
-
     align-items: center;
 
     gap: 12px;
@@ -1348,6 +1343,7 @@ html,
     font-family: var(--font-title);
 
     font-size: 18px;
+
     font-weight: 600;
 
     line-height: 1.45;
@@ -1363,11 +1359,6 @@ html,
     font-size: 13px;
 
 }
-
-
-/* =========================================
-   18. САРАЛАНГАНЛАР ТУГМАСИ
-========================================= */
 
 .save-button {
 
@@ -1388,34 +1379,24 @@ html,
 
 }
 
-.save-button:hover {
-
-    background: var(--primary-light);
-
-}
-
-.save-button:active {
-
-    transform: scale(0.9);
-
-}
-
-.save-button.saved svg {
-
-    fill: var(--primary);
-    stroke: var(--primary);
-
-}
-
+.save-button:hover,
 .save-button.saved {
 
     background: var(--primary-light);
 
 }
 
+.save-button.saved svg {
+
+    fill: var(--primary);
+
+    stroke: var(--primary);
+
+}
+
 
 /* =========================================
-   19. ФОЙДАЛИ ХИЗМАТЛАР
+   16. ФОЙДАЛИ ХИЗМАТЛАР
 ========================================= */
 
 .services {
@@ -1473,12 +1454,6 @@ html,
 
 }
 
-.service-card:active {
-
-    transform: scale(0.98);
-
-}
-
 .service-card > span {
 
     display: grid;
@@ -1516,7 +1491,7 @@ html,
 
 
 /* =========================================
-   20. ОБУНА БАННЕРИ
+   17. ОБУНА БАННЕРИ
 ========================================= */
 
 .subscription-banner {
@@ -1570,7 +1545,7 @@ html,
 
 
 /* =========================================
-   21. ТАРИФЛАР МОДАЛ ОЙНАСИ
+   18. ТАРИФЛАР МОДАЛ ОЙНАСИ
 ========================================= */
 
 body.pricing-open {
@@ -1649,17 +1624,11 @@ body.pricing-open {
 
 }
 
-
-/* =========================================
-   22. ТАРИФЛАР ЮҚОРИ ПАНЕЛИ
-========================================= */
-
 .pricing-top {
 
     position: sticky;
 
     top: 0;
-
     z-index: 5;
 
     display: flex;
@@ -1685,6 +1654,7 @@ body.pricing-open {
     font-family: var(--font-title);
 
     font-size: 21px;
+
     font-weight: 700;
 
 }
@@ -1781,7 +1751,7 @@ body.pricing-open {
 
 
 /* =========================================
-   23. ТАРИФ КАРТОЧКАЛАРИ
+   19. ТАРИФ КАРТОЧКАЛАРИ
 ========================================= */
 
 .pricing-grid {
@@ -1815,9 +1785,7 @@ body.pricing-open {
 
     background: var(--surface);
 
-    transition:
-        transform var(--transition),
-        box-shadow var(--transition);
+    transition: var(--transition);
 
 }
 
@@ -1876,7 +1844,6 @@ body.pricing-open {
 .gold-badge {
 
     background: #876424;
-
     color: #ffffff;
 
 }
@@ -1923,7 +1890,6 @@ body.pricing-open {
     color: var(--text);
 
     font-size: 23px;
-
     font-weight: 600;
 
 }
@@ -1947,7 +1913,6 @@ body.pricing-open {
     color: var(--primary);
 
     font-size: 42px;
-
     font-weight: 700;
 
     line-height: 1.2;
@@ -1984,11 +1949,6 @@ body.pricing-open {
     font-size: 14px;
 
 }
-
-
-/* =========================================
-   24. ТАРИФ ИМКОНИЯТЛАРИ
-========================================= */
 
 .feature-list {
 
@@ -2043,7 +2003,7 @@ body.pricing-open {
 
 
 /* =========================================
-   25. ТАРИФ ТАНЛАШ ТУГМАЛАРИ
+   20. ТАРИФ ТУГМАЛАРИ
 ========================================= */
 
 .plan-button {
@@ -2059,7 +2019,6 @@ body.pricing-open {
     border-radius: 14px;
 
     font-size: 14px;
-
     font-weight: 600;
 
     line-height: 1.4;
@@ -2071,12 +2030,6 @@ body.pricing-open {
 .plan-button:hover {
 
     transform: translateY(-2px);
-
-}
-
-.plan-button:active {
-
-    transform: scale(0.98);
 
 }
 
@@ -2197,9 +2150,11 @@ body.pricing-open {
 
 
 /* =========================================
-   26. ҚУРЪОНИ КАРИМ МУТОЛАА ОЙНАСИ
+   21. ҚУРЪОНИ КАРИМ
+   МУСҲАФНИНГ АСОСИЙ ОЙНАСИ
 ========================================= */
 
+body.quran-reader-open,
 body:has(#qr[open]) {
 
     overflow: hidden;
@@ -2208,17 +2163,21 @@ body:has(#qr[open]) {
 
 #qr {
 
-    --arab: 34px;
+    --arab: 36px;
 
-    width: min(960px, 96vw);
+    position: fixed;
+
+    inset: 0;
+
+    width: min(1100px, 96vw);
 
     max-width: 96vw;
 
-    height: 92vh;
-    height: 92dvh;
+    height: 95vh;
+    height: 95dvh;
 
-    max-height: 96vh;
-    max-height: 96dvh;
+    max-height: 95vh;
+    max-height: 95dvh;
 
     margin: auto;
 
@@ -2266,7 +2225,7 @@ body:has(#qr[open]) {
 
         opacity: 0;
 
-        transform: translateY(20px);
+        transform: translateY(15px);
 
     }
 
@@ -2282,26 +2241,23 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   27. ҚУРЪОН БОШҚАРУВ ПАНЕЛИ
+   22. ҚУРЪОННИНГ ЮҚОРИ ПАНЕЛИ
 ========================================= */
 
-#qr header {
+#qr .qr-header {
 
     position: sticky;
 
     top: 0;
-
-    z-index: 10;
+    z-index: 20;
 
     display: flex;
 
     align-items: center;
 
-    flex-wrap: wrap;
+    gap: 12px;
 
-    gap: 10px;
-
-    padding: 16px 4%;
+    padding: 15px 4%;
 
     background: var(--surface);
 
@@ -2317,7 +2273,7 @@ body:has(#qr[open]) {
 #qr input,
 #qr select {
 
-    min-height: 46px;
+    min-height: 44px;
 
     max-width: 100%;
 
@@ -2346,7 +2302,7 @@ body:has(#qr[open]) {
 
 }
 
-#qr button:hover {
+#qr button:not(:disabled):hover {
 
     background: #17594e;
 
@@ -2354,7 +2310,7 @@ body:has(#qr[open]) {
 
 }
 
-#qr button:active {
+#qr button:not(:disabled):active {
 
     transform: scale(0.97);
 
@@ -2366,11 +2322,19 @@ body:has(#qr[open]) {
 
 }
 
-#qr header select {
+#qr select option {
+
+    background: var(--surface);
+
+    color: var(--text);
+
+}
+
+#qr #qrSurahSelect {
 
     flex: 1;
 
-    min-width: 135px;
+    min-width: 120px;
 
     border: 1px solid var(--border);
 
@@ -2382,15 +2346,7 @@ body:has(#qr[open]) {
 
 }
 
-#qr select option {
-
-    background: var(--surface);
-
-    color: var(--text);
-
-}
-
-#qr input {
+#qr #qrAyahInput {
 
     width: 90px;
 
@@ -2415,26 +2371,23 @@ body:has(#qr[open]) {
 
 }
 
-#qr header button:first-of-type {
+#qr #qrGoButton {
 
     background: #17594e;
 
     color: #ffffff;
 
-    padding-inline: 22px;
+    padding-inline: 24px;
 
 }
 
-#qr header button:first-of-type:hover {
+#qr #qrGoButton:hover {
 
     background: #10483f;
 
 }
 
-
-/* ҚУРЪОН ОЙНАСИНИ ЁПИШ */
-
-#qr header button:last-of-type {
+#qr #qrCloseButton {
 
     display: grid;
 
@@ -2454,14 +2407,13 @@ body:has(#qr[open]) {
     color: var(--primary);
 
     font-size: 28px;
-
     font-weight: 400;
 
     line-height: 1;
 
 }
 
-#qr header button:last-of-type:hover {
+#qr #qrCloseButton:hover {
 
     background: #17594e;
 
@@ -2471,10 +2423,10 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   28. ПОРА ВА ҲАРФ ЎЛЧАМИ
+   23. ҚУРЪОН БОШҚАРУВ ТУГМАЛАРИ
 ========================================= */
 
-#qr aside {
+#qr .qr-controls {
 
     display: flex;
 
@@ -2484,7 +2436,7 @@ body:has(#qr[open]) {
 
     gap: 10px;
 
-    padding: 20px 5%;
+    padding: 18px 4%;
 
     background: var(--surface-soft);
 
@@ -2497,9 +2449,9 @@ body:has(#qr[open]) {
 
 }
 
-#qr aside select {
+#qr #qrJuzSelect {
 
-    min-width: 130px;
+    min-width: 120px;
 
     background: var(--surface);
 
@@ -2509,29 +2461,155 @@ body:has(#qr[open]) {
 
 }
 
-#qr aside button {
+#qr #qrFontMinus,
+#qr #qrFontPlus,
+#qr #qrFontReset {
 
-    min-width: 48px;
+    min-width: 46px;
+
+    padding-inline: 12px;
+
+    font-size: 17px;
 
 }
 
-#qr aside p {
+#qr #qrBookmarks {
+
+    background: var(--gold-light);
+
+    color: var(--gold-dark);
+
+}
+
+#qr #qrBookmarks:hover {
+
+    background: #876424;
+
+    color: #ffffff;
+
+}
+
+#qr #qrResume {
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+}
+
+#qr #qrResume:hover {
+
+    background: #17594e;
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================
+   24. ЎҚИШ РЕЖИМЛАРИ
+========================================= */
+
+.qr-reading-modes {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    padding: 5px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    background: var(--surface);
+
+}
+
+#qr .qr-mode-button {
+
+    padding: 9px 15px;
+
+    min-height: 40px;
+
+    border-radius: 12px;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    font-size: 14px;
+
+}
+
+#qr .qr-mode-button.active,
+#qr .qr-mode-button[aria-pressed="true"] {
+
+    background: #17594e;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 4px 10px rgba(23, 89, 78, 0.15);
+
+}
+
+#qr .qr-mode-button:not(.active):hover {
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+}
+
+
+/* =========================================
+   25. СУРА ВА МАНБА МАЪЛУМОТЛАРИ
+========================================= */
+
+#qr #qrSurahInfo {
 
     flex-basis: 100%;
 
-    width: 100%;
+    margin-top: 5px;
 
-    margin: 6px 0 0;
+    color: var(--primary);
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+#qr .qr-help {
+
+    flex-basis: 100%;
 
     color: var(--text-muted);
 
     font-size: 13px;
 
-    line-height: 1.8;
+    line-height: 1.6;
 
 }
 
-#qr aside a {
+#qr #qrSource {
+
+    flex-basis: 100%;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+#qr #qrSource a {
 
     color: var(--primary);
 
@@ -2543,13 +2621,42 @@ body:has(#qr[open]) {
 
 }
 
-#qr aside a:hover {
+#qr #qrSource a:hover {
 
     color: var(--gold-dark);
 
 }
 
-#qr aside [role="status"] {
+#qr #qrMessage:not(:empty) {
+
+    width: 100%;
+
+    padding: 12px 15px;
+
+    border-radius: 12px;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+#qr #qrMessage:empty {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   26. ҚУРЪОН ХАТЧЎПЛАРИ
+========================================= */
+
+#qr #qrBookmarkList {
 
     display: flex;
 
@@ -2559,17 +2666,23 @@ body:has(#qr[open]) {
 
     width: 100%;
 
+    max-height: 240px;
+
+    overflow-y: auto;
+
+    padding: 14px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
     color: var(--text-muted);
 
 }
 
-#qr aside [role="status"]:empty {
-
-    display: none;
-
-}
-
-#qr aside [role="status"] button {
+#qr #qrBookmarkList button {
 
     min-height: 40px;
 
@@ -2585,7 +2698,7 @@ body:has(#qr[open]) {
 
 }
 
-#qr aside [role="status"] button:hover {
+#qr #qrBookmarkList button:hover {
 
     background: #876424;
 
@@ -2595,20 +2708,493 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   29. ОЯТЛАР РЎЙХАТИ
+   27. МУСҲАФ САҲИФАСИ
 ========================================= */
 
-#qr section {
+#qr .qr-main-layout {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    background: var(--surface-soft);
+
+}
+
+#qr #qrVerseList {
 
     display: block;
 
     width: 100%;
 
-    background: var(--background);
+    min-width: 0;
 
 }
 
-#qr article {
+#qr .qr-mushaf-wrapper {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 960px;
+
+    min-height: 420px;
+
+    margin: 0 auto;
+
+    padding: 42px 50px 55px;
+
+    overflow-wrap: break-word;
+
+    background: var(--paper);
+
+    border: 1px solid var(--gold);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 8px 35px rgba(75, 62, 34, 0.08);
+
+}
+
+#qr .qr-mushaf-wrapper::before {
+
+    position: absolute;
+
+    inset: 8px;
+
+    content: "";
+
+    pointer-events: none;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 9px;
+
+    opacity: 0.45;
+
+}
+
+#qr .qr-mushaf-wrapper::after {
+
+    position: absolute;
+
+    inset: 13px;
+
+    content: "";
+
+    pointer-events: none;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 7px;
+
+    opacity: 0.18;
+
+}
+
+
+/* =========================================
+   28. СУРА САРЛАВҲАСИ
+========================================= */
+
+#qr .qr-surah-heading {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 16px;
+
+    width: 100%;
+
+    margin: 0 auto 28px;
+
+    padding: 20px 26px;
+
+    border: 2px solid var(--gold);
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            120deg,
+            var(--gold-light),
+            var(--paper),
+            var(--gold-light)
+        );
+
+    text-align: center;
+
+}
+
+#qr .qr-surah-heading::before {
+
+    position: absolute;
+
+    inset: 5px;
+
+    content: "";
+
+    border: 1px solid var(--gold);
+
+    border-radius: 9px;
+
+    pointer-events: none;
+
+    opacity: 0.55;
+
+}
+
+#qr .qr-surah-title {
+
+    position: relative;
+
+    flex: 1;
+
+    margin: 0;
+
+    color: var(--primary);
+
+    font-family: var(--font-title);
+
+    font-size:
+        clamp(24px, 3vw, 34px);
+
+    font-weight: 700;
+
+    text-align: center;
+
+}
+
+#qr .qr-heading-ornament {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: var(--gold-dark);
+
+    font-family: var(--font-arabic);
+
+    font-size: 36px;
+
+    line-height: 1;
+
+}
+
+
+/* =========================================
+   29. БИСМИЛЛАҲ
+========================================= */
+
+#qr .qr-bismillah {
+
+    width: 100%;
+
+    margin: 15px auto 30px;
+
+    padding: 8px 0;
+
+    color: var(--primary);
+
+    font-family: var(--font-arabic);
+
+    font-size:
+        clamp(29px, var(--arab), 52px);
+
+    font-weight: 400;
+
+    line-height: 2.1;
+
+    direction: rtl;
+
+    text-align: center;
+
+    letter-spacing: normal;
+
+    word-spacing: normal;
+
+    white-space: normal;
+
+    overflow-wrap: break-word;
+
+    unicode-bidi: isolate;
+
+}
+
+#qr .qr-bismillah:empty {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   30. АРАБЧА МУСҲАФ МАТНИ
+========================================= */
+
+#qr .qr-mushaf-text {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 0 auto;
+
+    padding: 4px 0;
+
+    color: var(--quran-text);
+
+    font-family: var(--font-arabic);
+
+    font-size: var(--arab, 36px);
+
+    font-weight: 400;
+
+    font-style: normal;
+
+    line-height: 2.35;
+
+    direction: rtl;
+
+    text-align: justify;
+
+    text-align-last: center;
+
+    text-justify: inter-word;
+
+    letter-spacing: normal;
+
+    word-spacing: normal;
+
+    white-space: normal;
+
+    overflow-wrap: break-word;
+
+    word-break: normal;
+
+    font-kerning: normal;
+
+    font-variant-ligatures: normal;
+
+    text-rendering: optimizeLegibility;
+
+    unicode-bidi: isolate;
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+
+/* =========================================
+   31. ҲАР БИР ОЯТНИНГ КЎРИНИШИ
+========================================= */
+
+#qr .qr-inline-ayah {
+
+    display: inline;
+
+    position: relative;
+
+    color: inherit;
+
+    background: transparent;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: inherit;
+
+    font-weight: inherit;
+
+    line-height: inherit;
+
+    direction: rtl;
+
+    letter-spacing: normal;
+
+    word-spacing: normal;
+
+    box-decoration-break: clone;
+
+    -webkit-box-decoration-break: clone;
+
+    transition:
+        background-color 180ms ease;
+
+    -webkit-tap-highlight-color:
+        rgba(23, 89, 78, 0.12);
+
+}
+
+#qr .qr-ayah-text {
+
+    color: inherit;
+
+    font-family: inherit;
+
+    font-size: inherit;
+
+    font-weight: inherit;
+
+    line-height: inherit;
+
+    letter-spacing: normal;
+
+    word-spacing: normal;
+
+}
+
+@media (hover: hover) {
+
+    #qr .qr-inline-ayah:hover {
+
+        background: var(--quran-hover);
+
+    }
+
+}
+
+#qr .qr-inline-ayah:focus-visible {
+
+    outline: 2px solid var(--gold);
+
+    outline-offset: 4px;
+
+    background: var(--quran-hover);
+
+}
+
+#qr .qr-inline-ayah:active {
+
+    background: var(--quran-selected);
+
+}
+
+#qr .qr-inline-ayah.qr-selected-ayah {
+
+    background: var(--quran-selected);
+
+}
+
+
+/* =========================================
+   32. ОЯТ РАҚАМЛАРИ
+========================================= */
+
+#qr .qr-ayah-number {
+
+    display: inline-block;
+
+    margin-inline: 3px;
+
+    color: var(--quran-number);
+
+    font-family: var(--font-arabic);
+
+    font-size: 0.82em;
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    white-space: nowrap;
+
+    vertical-align: middle;
+
+    direction: rtl;
+
+    unicode-bidi: isolate;
+
+    letter-spacing: normal;
+
+}
+
+
+/* =========================================
+   33. САҚЛАНГАН ОЯТЛАР
+========================================= */
+
+#qr .qr-inline-ayah.qr-bookmarked {
+
+    background:
+        linear-gradient(
+            transparent 85%,
+            var(--gold-light) 85%
+        );
+
+}
+
+#qr .qr-inline-ayah.qr-bookmarked
+.qr-ayah-number {
+
+    color: var(--gold-dark);
+
+    background: var(--gold-light);
+
+    border-radius: 10px;
+
+    padding-inline: 4px;
+
+}
+
+#qr .qr-inline-ayah.qr-last-read
+.qr-ayah-number {
+
+    color: var(--primary);
+
+    border-bottom:
+        2px solid var(--primary);
+
+}
+
+#qr .qr-inline-ayah.qr-selected-ayah {
+
+    background: var(--quran-selected);
+
+}
+
+
+/* =========================================
+   34. АРАБЧА ВА ТАРЖИМА РЕЖИМИ
+========================================= */
+
+#qr.qr-with-translation #qrVerseList {
+
+    display: grid;
+
+    gap: 16px;
+
+    max-width: 960px;
+
+    margin-inline: auto;
+
+}
+
+#qr.qr-with-translation .qr-surah-heading {
+
+    margin-bottom: 4px;
+
+}
+
+#qr #qrVerseList article {
 
     position: relative;
 
@@ -2616,12 +3202,13 @@ body:has(#qr[open]) {
 
     min-width: 0;
 
-    padding: 30px 5%;
+    padding: 28px 30px;
 
-    border-bottom:
-        1px solid var(--border);
+    border: 1px solid var(--border);
 
-    background: var(--background);
+    border-radius: 20px;
+
+    background: var(--surface);
 
     overflow-wrap: anywhere;
 
@@ -2630,21 +3217,7 @@ body:has(#qr[open]) {
 
 }
 
-#qr article:nth-child(even) {
-
-    background: var(--surface);
-
-}
-
-#qr article:last-child {
-
-    border-bottom: none;
-
-    padding-bottom: 60px;
-
-}
-
-#qr article:focus {
+#qr #qrVerseList article:focus {
 
     outline: 2px solid var(--gold);
 
@@ -2652,11 +3225,24 @@ body:has(#qr[open]) {
 
 }
 
-#qr article > strong {
+#qr #qrVerseList article.qr-last-read {
+
+    border-color: var(--primary);
+
+}
+
+#qr #qrVerseList article.qr-bookmarked {
+
+    border-color: var(--gold);
+
+}
+
+#qr #qrVerseList article > strong {
 
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     min-width: 58px;
@@ -2681,18 +3267,13 @@ body:has(#qr[open]) {
 
     font-weight: 700;
 
-    font-variant-numeric: tabular-nums;
-
     vertical-align: middle;
+
+    font-variant-numeric: tabular-nums;
 
 }
 
-
-/* =========================================
-   30. ОЯТНИ САҚЛАШ ТУГМАЛАРИ
-========================================= */
-
-#qr article button {
+#qr #qrVerseList article button {
 
     min-height: 42px;
 
@@ -2710,7 +3291,7 @@ body:has(#qr[open]) {
 
 }
 
-#qr article button.stop {
+#qr button.qr-stop-button {
 
     background: var(--surface-soft);
 
@@ -2720,7 +3301,7 @@ body:has(#qr[open]) {
 
 }
 
-#qr article button.stop:hover {
+#qr button.qr-stop-button:hover {
 
     background: #17594e;
 
@@ -2742,10 +3323,10 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   31. ҚУРЪОННИНГ АРАБЧА МАТНИ
+   35. ТАРЖИМАЛИ ОЯТ АРАБЧА МАТНИ
 ========================================= */
 
-#qr [lang="ar"] {
+#qr .qr-arabic {
 
     display: block;
 
@@ -2753,13 +3334,13 @@ body:has(#qr[open]) {
 
     margin: 25px 0 20px;
 
-    padding: 8px 0;
+    padding: 12px 0;
 
-    color: var(--primary);
+    color: var(--quran-text);
 
     font-family: var(--font-arabic);
 
-    font-size: var(--arab, 34px);
+    font-size: var(--arab, 36px);
 
     font-weight: 400;
 
@@ -2785,22 +3366,23 @@ body:has(#qr[open]) {
 
     font-variant-ligatures: normal;
 
-    text-transform: none;
-
     unicode-bidi: isolate;
-
-    -webkit-font-smoothing: antialiased;
 
 }
 
 
 /* =========================================
-   32. ҚУРЪОН МАЪНОЛАРИ ТАРЖИМАСИ
+   36. ЎЗБЕКЧА ТАРЖИМА
 ========================================= */
 
-#qr article > p:not([lang="ar"]) {
+#qr .qr-translation {
 
-    margin: 18px 0;
+    margin: 18px 0 5px;
+
+    padding-top: 18px;
+
+    border-top:
+        1px solid var(--border);
 
     color: var(--text);
 
@@ -2822,18 +3404,13 @@ body:has(#qr[open]) {
 
 }
 
-#qr article p {
-
-    white-space: pre-wrap;
-
-}
-
 
 /* =========================================
-   33. ОЯТЛАР ИЗОҲЛАРИ
+   37. ОЯТ ИЗОҲЛАРИ
 ========================================= */
 
-#qr details {
+#qr details,
+#qrTranslationPanel details {
 
     margin-top: 16px;
 
@@ -2855,7 +3432,8 @@ body:has(#qr[open]) {
 
 }
 
-#qr summary {
+#qr summary,
+#qrTranslationPanel summary {
 
     cursor: pointer;
 
@@ -2867,13 +3445,15 @@ body:has(#qr[open]) {
 
 }
 
-#qr summary::marker {
+#qr summary::marker,
+#qrTranslationPanel summary::marker {
 
     color: var(--gold-dark);
 
 }
 
-#qr details[open] summary {
+#qr details[open] summary,
+#qrTranslationPanel details[open] summary {
 
     margin-bottom: 12px;
 
@@ -2884,7 +3464,8 @@ body:has(#qr[open]) {
 
 }
 
-#qr details p {
+#qr details p,
+#qrTranslationPanel details p {
 
     margin: 0;
 
@@ -2902,62 +3483,693 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   34. ҚУРЪОН ТУНГИ РЕЖИМИ
+   38. АЛОҲИДА ОЯТ ТАРЖИМАСИ
+   ЎНГ ТОМОНДАН ОЧИЛУВЧИ ПАНЕЛЬ
 ========================================= */
 
-.dark-theme #qr {
+#qrTranslationPanel {
 
-    background: #152723;
+    --arab: 36px;
 
-    color: #edf3ed;
+    position: fixed;
+
+    top: 0;
+
+    right: 0;
+
+    bottom: 0;
+
+    left: auto;
+
+    width: min(470px, 95vw);
+
+    max-width: 95vw;
+
+    height: 100vh;
+    height: 100dvh;
+
+    max-height: 100vh;
+    max-height: 100dvh;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    border-left:
+        1px solid var(--border);
+
+    border-radius:
+        26px 0 0 26px;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    box-shadow:
+        -18px 0 65px rgba(10, 44, 34, 0.2);
 
 }
 
-.dark-theme #qr article {
+#qrTranslationPanel[open] {
 
-    background: #152723;
-
-}
-
-.dark-theme #qr article:nth-child(even) {
-
-    background: #1a302a;
+    animation:
+        qr-panel-slide 0.3s ease;
 
 }
 
-.dark-theme #qr [lang="ar"] {
+#qrTranslationPanel::backdrop {
 
-    color: #d4ebd9;
-
-}
-
-.dark-theme #qr article > p:not([lang="ar"]) {
-
-    color: #e0eae3;
+    background:
+        rgba(10, 38, 30, 0.25);
 
 }
 
-.dark-theme #qr details {
+@keyframes qr-panel-slide {
 
-    background: #213b34;
+    from {
 
-}
+        opacity: 0;
 
-.dark-theme #qr header {
+        transform: translateX(100%);
 
-    background: #1d332e;
+    }
 
-}
+    to {
 
-.dark-theme #qr aside {
+        opacity: 1;
 
-    background: #1a302a;
+        transform: translateX(0);
+
+    }
 
 }
 
 
 /* =========================================
-   35. ПАСТКИ ҚИСМ
+   39. ТАРЖИМА ПАНЕЛИ САРЛАВҲАСИ
+========================================= */
+
+.qr-panel-header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 10;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 20px 22px;
+
+    background: var(--surface);
+
+    border-bottom:
+        1px solid var(--border);
+
+}
+
+.qr-panel-header h3 {
+
+    color: var(--primary);
+
+    font-family: var(--font-title);
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+}
+
+#qrPanelClose {
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    font-size: 28px;
+
+    line-height: 1;
+
+    transition: var(--transition);
+
+}
+
+#qrPanelClose:hover {
+
+    background: #17594e;
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================
+   40. ТАРЖИМА ПАНЕЛИ МАТНИ
+========================================= */
+
+.qr-panel-content {
+
+    padding: 24px;
+
+}
+
+.qr-panel-ornament {
+
+    text-align: center;
+
+    color: var(--gold-dark);
+
+    font-family: var(--font-arabic);
+
+    font-size: 36px;
+
+    line-height: 1.3;
+
+    margin-bottom: 15px;
+
+}
+
+#qrPanelArabic {
+
+    margin: 0;
+
+    padding: 20px;
+
+    background: var(--paper);
+
+    border: 1px solid var(--border);
+
+    border-radius: 17px;
+
+    color: var(--quran-text);
+
+    font-family: var(--font-arabic);
+
+    font-size:
+        clamp(25px, var(--arab), 48px);
+
+    font-weight: 400;
+
+    line-height: 2.15;
+
+    direction: rtl;
+
+    text-align: right;
+
+    white-space: pre-wrap;
+
+    letter-spacing: normal;
+
+    word-spacing: normal;
+
+    overflow-wrap: break-word;
+
+    unicode-bidi: isolate;
+
+}
+
+.qr-panel-divider {
+
+    display: block;
+
+    width: 100%;
+
+    height: 1px;
+
+    margin: 25px 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+
+}
+
+.qr-panel-content h4 {
+
+    margin-bottom: 14px;
+
+    color: var(--gold-dark);
+
+    font-family: var(--font-title);
+
+    font-size: 19px;
+
+}
+
+#qrPanelTranslation {
+
+    color: var(--text);
+
+    font-family: var(--font-title);
+
+    font-size: 20px;
+
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+
+    text-align: left;
+
+    direction: ltr;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =========================================
+   41. ТАРЖИМА МАНБАСИ
+========================================= */
+
+.qr-panel-source {
+
+    margin-top: 24px;
+
+    padding: 15px;
+
+    border-radius: 13px;
+
+    background: var(--surface-soft);
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+.qr-panel-source p {
+
+    margin-bottom: 5px;
+
+}
+
+.qr-panel-source a {
+
+    color: var(--primary);
+
+    font-weight: 600;
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+
+}
+
+
+/* =========================================
+   42. ТАРЖИМА ПАНЕЛИ ТУГМАЛАРИ
+========================================= */
+
+.qr-panel-actions {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 22px;
+
+}
+
+.qr-panel-actions button,
+.qr-panel-navigation button {
+
+    min-height: 48px;
+
+    padding: 12px 10px;
+
+    border-radius: 13px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    transition: var(--transition);
+
+}
+
+#qrPanelSave {
+
+    background: var(--gold-light);
+
+    color: var(--gold-dark);
+
+    border: 1px solid var(--gold);
+
+}
+
+#qrPanelSave:hover,
+#qrPanelSave[aria-pressed="true"] {
+
+    background: #876424;
+
+    color: #ffffff;
+
+}
+
+#qrPanelStop {
+
+    background: #17594e;
+
+    color: #ffffff;
+
+}
+
+#qrPanelStop:hover {
+
+    background: #10483f;
+
+}
+
+.qr-panel-navigation {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 12px;
+
+}
+
+.qr-panel-navigation button {
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+}
+
+.qr-panel-navigation button:not(:disabled):hover {
+
+    background: #17594e;
+
+    color: #ffffff;
+
+}
+
+#qrPanelMessage:not(:empty) {
+
+    margin-top: 18px;
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    text-align: center;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   43. ҚУРЪОН ПАСТКИ НАВИГАЦИЯСИ
+========================================= */
+
+#qr #qrBottomNavigation {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 24px 4%;
+
+    border-top:
+        1px solid var(--border);
+
+    background: var(--surface);
+
+}
+
+#qr #qrBottomNavigation button {
+
+    min-height: 48px;
+
+    padding: 12px 20px;
+
+}
+
+#qr #qrTopButton {
+
+    background: var(--gold-light);
+
+    color: var(--gold-dark);
+
+}
+
+#qr #qrTopButton:hover {
+
+    background: #876424;
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================
+   44. ҚУРЪОННИ ЮКЛАШ ПАНЕЛИ
+========================================= */
+
+#quranDownloadPanel {
+
+    width: 100%;
+
+    font-size: 14px;
+
+}
+
+#quranDownloadButton {
+
+    font-weight: 600;
+
+    transition: var(--transition);
+
+}
+
+#quranDownloadButton:hover {
+
+    filter: brightness(1.1);
+
+}
+
+#quranDownloadProgress {
+
+    display: block;
+
+    width: 100%;
+
+    height: 10px;
+
+    border: none;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    accent-color: #17594e;
+
+}
+
+#quranDownloadProgress::-webkit-progress-bar {
+
+    background: var(--border);
+
+    border-radius: 20px;
+
+}
+
+#quranDownloadProgress::-webkit-progress-value {
+
+    background: #17594e;
+
+    border-radius: 20px;
+
+}
+
+#quranDownloadStatus {
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   45. ЮКЛАНИШ ВА ХАТОЛИК ХАБАРЛАРИ
+========================================= */
+
+#qr .qr-loading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    min-height: 300px;
+
+    padding: 35px;
+
+    background: var(--paper);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    text-align: center;
+
+}
+
+#qr .qr-loading h3 {
+
+    color: var(--primary);
+
+    font-size: 26px;
+
+}
+
+#qr .qr-loading p {
+
+    color: var(--text-muted);
+
+    font-size: 16px;
+
+}
+
+#qr .qr-loading progress {
+
+    width: min(100%, 350px);
+
+    height: 9px;
+
+    accent-color: #17594e;
+
+}
+
+#qr .qr-error {
+
+    border-color: var(--gold);
+
+}
+
+#qr .qr-error h3 {
+
+    color: var(--gold-dark);
+
+}
+
+
+/* =========================================
+   46. МУСҲАФНИНГ ТУНГИ РЕЖИМИ
+========================================= */
+
+.dark-theme #qr {
+
+    background: var(--background);
+
+}
+
+.dark-theme #qr .qr-mushaf-wrapper {
+
+    box-shadow:
+        0 8px 35px rgba(0, 0, 0, 0.16);
+
+}
+
+.dark-theme #qr .qr-surah-heading {
+
+    background:
+        linear-gradient(
+            120deg,
+            #3a3929,
+            #213b34,
+            #3a3929
+        );
+
+}
+
+.dark-theme #qr .qr-bismillah {
+
+    color: #d4ebd9;
+
+}
+
+.dark-theme #qr .qr-translation {
+
+    color: #e0eae3;
+
+}
+
+.dark-theme #qrTranslationPanel {
+
+    background: #1d332e;
+
+}
+
+.dark-theme #qrPanelTranslation {
+
+    color: #e0eae3;
+
+}
+
+
+/* =========================================
+   47. САҲИФАНИНГ ПАСТКИ ҚИСМИ
 ========================================= */
 
 .footer {
@@ -3024,7 +4236,7 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   36. АСОСИЙ МАЪЛУМОТ ОЙНАСИ
+   48. АСОСИЙ МАЪЛУМОТ ОЙНАСИ
 ========================================= */
 
 .modal {
@@ -3067,8 +4279,6 @@ body:has(#qr[open]) {
     background: rgba(12, 35, 29, 0.5);
 
     backdrop-filter: blur(5px);
-
-    -webkit-backdrop-filter: blur(5px);
 
 }
 
@@ -3157,7 +4367,7 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   37. БИЛДИРИШНОМА
+   49. БИЛДИРИШНОМА
 ========================================= */
 
 .toast {
@@ -3214,7 +4424,7 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   38. КИЧИК БАЛАНДЛИКДАГИ МОНИТОРЛАР
+   50. БАЛАНДЛИГИ КИЧИК МОНИТОРЛАР
 ========================================= */
 
 @media (min-width: 781px) and (max-height: 850px) {
@@ -3333,7 +4543,7 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   39. ПЛАНШЕТЛАР
+   51. ПЛАНШЕТЛАР
 ========================================= */
 
 @media (max-width: 1100px) {
@@ -3410,11 +4620,17 @@ body:has(#qr[open]) {
 
     }
 
+    #qr .qr-mushaf-wrapper {
+
+        padding: 35px 40px 45px;
+
+    }
+
 }
 
 
 /* =========================================
-   40. МОБИЛ ҚУРИЛМАЛАР
+   52. МОБИЛ ҚУРИЛМАЛАР
 ========================================= */
 
 @media (max-width: 950px) {
@@ -3633,7 +4849,7 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   41. МОБИЛ ТАРИФЛАР ОЙНАСИ
+   53. МОБИЛ ТАРИФЛАР ОЙНАСИ
 ========================================= */
 
 @media (max-width: 780px) {
@@ -3760,7 +4976,7 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   42. МОБИЛ ҚУРЪОН МУТОЛААСИ
+   54. МОБИЛ МУСҲАФ КЎРИНИШИ
 ========================================= */
 
 @media (max-width: 780px) {
@@ -3785,7 +5001,7 @@ body:has(#qr[open]) {
 
     }
 
-    #qr header {
+    #qr .qr-header {
 
         gap: 8px;
 
@@ -3796,9 +5012,9 @@ body:has(#qr[open]) {
 
     }
 
-    #qr header select {
+    #qr #qrSurahSelect {
 
-        min-width: 120px;
+        min-width: 110px;
 
         font-size: 16px;
 
@@ -3806,7 +5022,7 @@ body:has(#qr[open]) {
 
     }
 
-    #qr header input {
+    #qr #qrAyahInput {
 
         width: 70px;
 
@@ -3814,13 +5030,13 @@ body:has(#qr[open]) {
 
     }
 
-    #qr header button:first-of-type {
+    #qr #qrGoButton {
 
         padding-inline: 15px;
 
     }
 
-    #qr aside {
+    #qr .qr-controls {
 
         gap: 8px;
 
@@ -3828,59 +5044,111 @@ body:has(#qr[open]) {
 
     }
 
-    #qr aside select {
+    #qr #qrJuzSelect {
 
-        min-width: 110px;
+        min-width: 105px;
 
     }
 
-    #qr aside button {
+    #qr .qr-controls button {
 
-        min-width: 44px;
+        min-height: 44px;
 
         padding: 10px 12px;
-
-    }
-
-    #qr article {
-
-        padding: 24px 20px;
-
-    }
-
-    #qr article > strong {
-
-        min-width: 50px;
-
-        min-height: 38px;
-
-        margin-right: 4px;
-
-        padding: 7px 10px;
 
         font-size: 14px;
 
     }
 
-    #qr article button {
+    #qr .qr-reading-modes {
 
-        margin: 3px;
+        display: grid;
 
-        padding: 8px 11px;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
 
-        font-size: 13px;
-
-    }
-
-    #qr [lang="ar"] {
-
-        margin: 20px 0;
-
-        line-height: 2.15;
+        width: 100%;
 
     }
 
-    #qr article > p:not([lang="ar"]) {
+    #qr .qr-reading-modes button {
+
+        width: 100%;
+
+        padding: 10px 6px;
+
+    }
+
+    #qr .qr-main-layout {
+
+        padding: 13px;
+
+    }
+
+    #qr .qr-mushaf-wrapper {
+
+        padding: 28px 26px 35px;
+
+        border-radius: 12px;
+
+    }
+
+    #qr .qr-mushaf-wrapper::before {
+
+        inset: 6px;
+
+    }
+
+    #qr .qr-mushaf-wrapper::after {
+
+        inset: 10px;
+
+    }
+
+    #qr .qr-surah-heading {
+
+        margin-bottom: 20px;
+
+        padding: 15px 18px;
+
+        gap: 10px;
+
+    }
+
+    #qr .qr-surah-title {
+
+        font-size: 25px;
+
+    }
+
+    #qr .qr-heading-ornament {
+
+        font-size: 30px;
+
+    }
+
+    #qr .qr-mushaf-text {
+
+        line-height: 2.25;
+
+    }
+
+    #qr .qr-bismillah {
+
+        margin: 12px auto 22px;
+
+        font-size:
+            clamp(26px, var(--arab), 42px);
+
+    }
+
+    #qr #qrVerseList article {
+
+        padding: 22px 18px;
+
+    }
+
+    #qr .qr-translation {
 
         font-size: 19px;
 
@@ -3888,22 +5156,32 @@ body:has(#qr[open]) {
 
     }
 
-    #qr details {
+    #qr .qr-arabic {
 
-        padding: 13px 15px;
-
-    }
-
-    #qr details p {
-
-        font-size: 15px;
+        line-height: 2.15;
 
     }
 
-    #qr article:last-child {
+    #qr #qrBottomNavigation {
+
+        gap: 8px;
+
+        padding: 16px 12px;
 
         padding-bottom:
-            calc(45px + env(safe-area-inset-bottom));
+            calc(20px + env(safe-area-inset-bottom));
+
+    }
+
+    #qr #qrBottomNavigation button {
+
+        flex: 1;
+
+        min-width: 0;
+
+        padding: 10px 6px;
+
+        font-size: 13px;
 
     }
 
@@ -3911,7 +5189,153 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   43. ТЕЛЕФОНЛАР
+   55. МОБИЛ ТАРЖИМА ПАНЕЛИ
+   ПАСТДАН ЮҚОРИГА ОЧИЛАДИ
+========================================= */
+
+@media (max-width: 780px) {
+
+    #qrTranslationPanel {
+
+        position: fixed;
+
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+
+        max-width: 100%;
+
+        height: auto;
+
+        max-height: 85vh;
+        max-height: 85dvh;
+
+        margin: 0;
+
+        border: none;
+
+        border-top:
+            1px solid var(--border);
+
+        border-radius:
+            25px 25px 0 0;
+
+        box-shadow:
+            0 -15px 55px rgba(10, 44, 34, 0.22);
+
+    }
+
+    #qrTranslationPanel[open] {
+
+        animation:
+            qr-panel-bottom 0.3s ease;
+
+    }
+
+    #qrTranslationPanel::backdrop {
+
+        background:
+            rgba(10, 38, 30, 0.35);
+
+    }
+
+    .qr-panel-header {
+
+        padding: 16px 18px;
+
+    }
+
+    .qr-panel-header h3 {
+
+        font-size: 19px;
+
+    }
+
+    .qr-panel-content {
+
+        padding: 18px;
+
+        padding-bottom:
+            calc(25px + env(safe-area-inset-bottom));
+
+    }
+
+    .qr-panel-ornament {
+
+        margin-bottom: 10px;
+
+        font-size: 30px;
+
+    }
+
+    #qrPanelArabic {
+
+        padding: 16px;
+
+        font-size:
+            clamp(25px, var(--arab), 40px);
+
+        line-height: 2.1;
+
+    }
+
+    #qrPanelTranslation {
+
+        font-size: 18px;
+
+        line-height: 1.9;
+
+    }
+
+    .qr-panel-content h4 {
+
+        font-size: 18px;
+
+    }
+
+    .qr-panel-divider {
+
+        margin: 20px 0;
+
+    }
+
+    .qr-panel-actions button,
+    .qr-panel-navigation button {
+
+        font-size: 13px;
+
+        padding: 11px 8px;
+
+    }
+
+    @keyframes qr-panel-bottom {
+
+        from {
+
+            opacity: 0;
+
+            transform: translateY(100%);
+
+        }
+
+        to {
+
+            opacity: 1;
+
+            transform: translateY(0);
+
+        }
+
+    }
+
+}
+
+
+/* =========================================
+   56. ТЕЛЕФОНЛАР
 ========================================= */
 
 @media (max-width: 560px) {
@@ -4343,12 +5767,12 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   44. КИЧИК ТЕЛЕФОНЛАРДА ҚУРЪОН
+   57. ТЕЛЕФОНДА ҚУРЪОН МУТОЛААСИ
 ========================================= */
 
 @media (max-width: 480px) {
 
-    #qr header {
+    #qr .qr-header {
 
         display: grid;
 
@@ -4359,9 +5783,12 @@ body:has(#qr[open]) {
 
         padding: 10px;
 
+        padding-top:
+            calc(10px + env(safe-area-inset-top));
+
     }
 
-    #qr header select {
+    #qr #qrSurahSelect {
 
         width: 100%;
 
@@ -4373,7 +5800,7 @@ body:has(#qr[open]) {
 
     }
 
-    #qr header input {
+    #qr #qrAyahInput {
 
         width: 100%;
 
@@ -4385,7 +5812,7 @@ body:has(#qr[open]) {
 
     }
 
-    #qr header button:first-of-type {
+    #qr #qrGoButton {
 
         padding: 8px 4px;
 
@@ -4393,7 +5820,7 @@ body:has(#qr[open]) {
 
     }
 
-    #qr header button:last-of-type {
+    #qr #qrCloseButton {
 
         width: 40px;
         height: 44px;
@@ -4404,15 +5831,15 @@ body:has(#qr[open]) {
 
     }
 
-    #qr aside {
+    #qr .qr-controls {
 
-        padding: 13px;
+        padding: 12px;
 
         gap: 7px;
 
     }
 
-    #qr aside select {
+    #qr #qrJuzSelect {
 
         min-width: 95px;
 
@@ -4422,29 +5849,134 @@ body:has(#qr[open]) {
 
     }
 
-    #qr aside button {
+    #qr .qr-controls button {
+
+        padding: 9px;
+
+        font-size: 13px;
+
+    }
+
+    #qr #qrFontMinus,
+    #qr #qrFontPlus,
+    #qr #qrFontReset {
 
         min-width: 42px;
 
-        padding: 9px;
+        padding: 8px;
+
+        font-size: 16px;
+
+    }
+
+    #qr #qrSurahInfo {
 
         font-size: 14px;
 
     }
 
-    #qr aside p {
+    #qr .qr-help {
 
         font-size: 12px;
 
     }
 
-    #qr article {
+    #qr #qrSource {
 
-        padding: 20px 15px;
+        font-size: 11px;
 
     }
 
-    #qr article button {
+    #qr .qr-main-layout {
+
+        padding: 8px;
+
+    }
+
+    #qr .qr-mushaf-wrapper {
+
+        padding: 23px 19px 30px;
+
+        border-radius: 10px;
+
+    }
+
+    #qr .qr-mushaf-wrapper::before {
+
+        inset: 4px;
+
+    }
+
+    #qr .qr-mushaf-wrapper::after {
+
+        inset: 7px;
+
+    }
+
+    #qr .qr-surah-heading {
+
+        padding: 14px 12px;
+
+        gap: 7px;
+
+        margin-bottom: 16px;
+
+    }
+
+    #qr .qr-surah-title {
+
+        font-size: 21px;
+
+    }
+
+    #qr .qr-heading-ornament {
+
+        font-size: 25px;
+
+    }
+
+    #qr .qr-bismillah {
+
+        margin-bottom: 18px;
+
+        font-size:
+            clamp(24px, var(--arab), 36px);
+
+        line-height: 2;
+
+    }
+
+    #qr .qr-mushaf-text {
+
+        font-size: var(--arab, 36px);
+
+        line-height: 2.2;
+
+        text-align: right;
+
+        text-align-last: right;
+
+    }
+
+    #qr .qr-ayah-number {
+
+        margin-inline: 2px;
+
+        font-size: 0.78em;
+
+    }
+
+    #qr #qrVerseList article {
+
+        padding: 18px 14px;
+
+        border-radius: 16px;
+
+    }
+
+    #qr #qrVerseList article button {
+
+        margin: 3px;
 
         padding: 8px;
 
@@ -4452,7 +5984,9 @@ body:has(#qr[open]) {
 
     }
 
-    #qr article > strong {
+    #qr #qrVerseList article > strong {
+
+        min-width: 45px;
 
         padding: 7px 9px;
 
@@ -4460,7 +5994,7 @@ body:has(#qr[open]) {
 
     }
 
-    #qr [lang="ar"] {
+    #qr .qr-arabic {
 
         margin: 17px 0;
 
@@ -4468,7 +6002,7 @@ body:has(#qr[open]) {
 
     }
 
-    #qr article > p:not([lang="ar"]) {
+    #qr .qr-translation {
 
         font-size: 18px;
 
@@ -4488,11 +6022,31 @@ body:has(#qr[open]) {
 
     }
 
+    #qr .qr-loading {
+
+        padding: 22px;
+
+        min-height: 220px;
+
+    }
+
+    #qr .qr-loading h3 {
+
+        font-size: 21px;
+
+    }
+
+    #qr .qr-loading p {
+
+        font-size: 14px;
+
+    }
+
 }
 
 
 /* =========================================
-   45. ЖУДА КИЧИК ЭКРАНЛАР
+   58. ЖУДА КИЧИК ЭКРАНЛАР
 ========================================= */
 
 @media (max-width: 370px) {
@@ -4576,21 +6130,63 @@ body:has(#qr[open]) {
 
     }
 
-    #qr article {
+    #qr .qr-mushaf-wrapper {
+
+        padding: 20px 15px 25px;
+
+    }
+
+    #qr .qr-surah-title {
+
+        font-size: 19px;
+
+    }
+
+    #qr .qr-heading-ornament {
+
+        font-size: 22px;
+
+    }
+
+    #qr #qrVerseList article {
 
         padding: 18px 12px;
 
     }
 
-    #qr article button {
+    #qr .qr-translation {
 
-        margin: 2px;
-
-        font-size: 12px;
+        font-size: 17px;
 
     }
 
-    #qr article > p:not([lang="ar"]) {
+    #qr .qr-reading-modes button {
+
+        font-size: 12px;
+
+        padding: 8px 4px;
+
+    }
+
+    .qr-panel-header {
+
+        padding: 13px;
+
+    }
+
+    .qr-panel-header h3 {
+
+        font-size: 17px;
+
+    }
+
+    .qr-panel-content {
+
+        padding: 14px;
+
+    }
+
+    #qrPanelTranslation {
 
         font-size: 17px;
 
@@ -4600,7 +6196,7 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   46. АНИМАЦИЯЛАРНИ ЧЕКЛАШ
+   59. АНИМАЦИЯЛАРНИ ЧЕКЛАШ
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -4623,7 +6219,7 @@ body:has(#qr[open]) {
 
 
 /* =========================================
-   47. ЧОП ЭТИШ РЕЖИМИ
+   60. ЧОП ЭТИШ РЕЖИМИ
 ========================================= */
 
 @media print {
@@ -4634,7 +6230,8 @@ body:has(#qr[open]) {
     .subscription-banner,
     .pricing-modal,
     .toast,
-    .footer {
+    .footer,
+    #qrTranslationPanel {
 
         display: none !important;
 
@@ -4648,11 +6245,7 @@ body:has(#qr[open]) {
 
         color: #000000;
 
-    }
-
-    body:has(#qr[open]) {
-
-        overflow: visible;
+        overflow: visible !important;
 
     }
 
@@ -4686,16 +6279,64 @@ body:has(#qr[open]) {
 
     }
 
-    #qr header,
-    #qr aside button,
-    #qr aside select,
+    #qr .qr-header,
+    #qr .qr-controls,
+    #qr #qrBottomNavigation,
     #qr article button {
+
+        display: none !important;
+
+    }
+
+    #qr .qr-main-layout {
+
+        padding: 0;
+
+        background: #ffffff;
+
+    }
+
+    #qr .qr-mushaf-wrapper {
+
+        max-width: 100%;
+
+        padding: 20px;
+
+        border: none;
+
+        box-shadow: none;
+
+        background: #ffffff;
+
+    }
+
+    #qr .qr-mushaf-wrapper::before,
+    #qr .qr-mushaf-wrapper::after {
 
         display: none;
 
     }
 
-    #qr article {
+    #qr .qr-mushaf-text,
+    #qr .qr-ayah-text,
+    #qr .qr-bismillah,
+    #qr .qr-arabic,
+    #qr .qr-translation,
+    #qr .qr-ayah-number {
+
+        color: #000000 !important;
+
+        background: transparent !important;
+
+    }
+
+    #qr .qr-inline-ayah {
+
+        background: transparent !important;
+
+    }
+
+    #qr #qrVerseList article {
 
         break-inside: avoid;
 
@@ -4703,13 +6344,7 @@ body:has(#qr[open]) {
 
         color: #000000;
 
-    }
-
-    #qr article p,
-    #qr article strong,
-    #qr [lang="ar"] {
-
-        color: #000000 !important;
+        box-shadow: none;
 
     }
 
@@ -4718,5 +6353,6 @@ body:has(#qr[open]) {
 
 /* =========================================
    FIQH MEDIA EDUCATION
-   CSS КОДИ ТУГАДИ
+   STYLE.CSS VERSION 3.0
+   КОД ТУГАДИ
 ========================================= */
