@@ -2,9 +2,9 @@
 
 /* =========================================
    FIQH MEDIA EDUCATION
-   ҚУРЪОНИ КАРИМ МУТОЛААСИ
-   READER.JS
-   VERSION 2.0
+   ҚУРЪОНИ КАРИМ
+   МУСҲАФ КЎРИНИШИ
+   READER.JS VERSION 3.0
 ========================================= */
 
 (() => {
@@ -15,17 +15,17 @@
 
     const STORAGE_PREFIX = "fm-reader-";
 
-    const DEFAULT_FONT_SIZE = 34;
+    const DEFAULT_FONT_SIZE = 36;
 
     const MIN_FONT_SIZE = 24;
 
-    const MAX_FONT_SIZE = 62;
+    const MAX_FONT_SIZE = 64;
 
     const FONT_STEP = 2;
 
 
     /* =====================================
-       02. ҚУРЪОНИ КАРИМНИНГ 114 СУРАСИ
+       02. СУРАЛАР НОМИ
     ===================================== */
 
     const surahNames = [
@@ -160,7 +160,7 @@
 
 
     /* =====================================
-       03. ҲАР БИР СУРАДАГИ ОЯТЛАР СОНИ
+       03. СУРАЛАРДАГИ ОЯТЛАР СОНИ
     ===================================== */
 
     const ayahCounts = [
@@ -209,65 +209,41 @@
 
     const juzStarts = [
 
-        { juz: 1, surah: 1, ayah: 1 },
+        [1, 1],
+        [2, 142],
+        [2, 253],
+        [3, 93],
+        [4, 24],
 
-        { juz: 2, surah: 2, ayah: 142 },
+        [4, 148],
+        [5, 82],
+        [6, 111],
+        [7, 88],
+        [8, 41],
 
-        { juz: 3, surah: 2, ayah: 253 },
+        [9, 93],
+        [11, 6],
+        [12, 53],
+        [15, 1],
+        [17, 1],
 
-        { juz: 4, surah: 3, ayah: 93 },
+        [18, 75],
+        [21, 1],
+        [23, 1],
+        [25, 21],
+        [27, 56],
 
-        { juz: 5, surah: 4, ayah: 24 },
+        [29, 46],
+        [33, 31],
+        [36, 28],
+        [39, 32],
+        [41, 47],
 
-        { juz: 6, surah: 4, ayah: 148 },
-
-        { juz: 7, surah: 5, ayah: 82 },
-
-        { juz: 8, surah: 6, ayah: 111 },
-
-        { juz: 9, surah: 7, ayah: 88 },
-
-        { juz: 10, surah: 8, ayah: 41 },
-
-        { juz: 11, surah: 9, ayah: 93 },
-
-        { juz: 12, surah: 11, ayah: 6 },
-
-        { juz: 13, surah: 12, ayah: 53 },
-
-        { juz: 14, surah: 15, ayah: 1 },
-
-        { juz: 15, surah: 17, ayah: 1 },
-
-        { juz: 16, surah: 18, ayah: 75 },
-
-        { juz: 17, surah: 21, ayah: 1 },
-
-        { juz: 18, surah: 23, ayah: 1 },
-
-        { juz: 19, surah: 25, ayah: 21 },
-
-        { juz: 20, surah: 27, ayah: 56 },
-
-        { juz: 21, surah: 29, ayah: 46 },
-
-        { juz: 22, surah: 33, ayah: 31 },
-
-        { juz: 23, surah: 36, ayah: 28 },
-
-        { juz: 24, surah: 39, ayah: 32 },
-
-        { juz: 25, surah: 41, ayah: 47 },
-
-        { juz: 26, surah: 46, ayah: 1 },
-
-        { juz: 27, surah: 51, ayah: 31 },
-
-        { juz: 28, surah: 58, ayah: 1 },
-
-        { juz: 29, surah: 67, ayah: 1 },
-
-        { juz: 30, surah: 78, ayah: 1 }
+        [46, 1],
+        [51, 31],
+        [58, 1],
+        [67, 1],
+        [78, 1]
 
     ];
 
@@ -359,7 +335,7 @@
 
         }
 
-        if (!/^[0-9]+:[0-9]+$/.test(reference)) {
+        if (!/^\d+:\d+$/.test(reference)) {
 
             return null;
 
@@ -396,6 +372,22 @@
 
     let currentAyah = 1;
 
+    let currentRows = [];
+
+    /*
+       Ҳар сафар асосий режим
+       фақат арабча бўлади.
+    */
+
+    let readingMode = "arabic";
+
+    let selectedAyah = null;
+
+    let messageTimer = null;
+
+    let renderVersion = 0;
+
+
     let fontSize = Number(
 
         getStorage(
@@ -420,13 +412,7 @@
 
         MIN_FONT_SIZE,
 
-        Math.min(
-
-            MAX_FONT_SIZE,
-
-            fontSize
-
-        )
+        Math.min(MAX_FONT_SIZE, fontSize)
 
     );
 
@@ -447,7 +433,7 @@
     }
 
 
-    const storedBookmarks = getStorage(
+    const savedMarks = getStorage(
 
         "marks",
 
@@ -458,15 +444,11 @@
 
     const bookmarks = new Set(
 
-        Array.isArray(storedBookmarks)
+        Array.isArray(savedMarks)
 
-            ? storedBookmarks.filter(
+            ? savedMarks.filter(
 
-                (reference) => {
-
-                    return parseReference(reference) !== null;
-
-                }
+                (item) => parseReference(item)
 
             )
 
@@ -475,33 +457,40 @@
     );
 
 
-    let translationVisible = getStorage(
+    /* =====================================
+       08. АРАБЧА РАҚАМЛАР
+    ===================================== */
 
-        "translation-visible",
+    function toArabicNumber(number) {
 
-        true
+        const digits = [
 
-    ) !== false;
+            "٠", "١", "٢", "٣", "٤",
 
+            "٥", "٦", "٧", "٨", "٩"
 
-    let messageTimer;
+        ];
+
+        return String(number).replace(
+
+            /\d/g,
+
+            (digit) => digits[Number(digit)]
+
+        );
+
+    }
 
 
     /* =====================================
-       08. ҚУРЪОН МАЪЛУМОТЛАРИНИ ОЛИШ
+       09. ҚУРЪОН МАЪЛУМОТЛАРИ
     ===================================== */
 
     function getQuranData() {
 
-        if (
+        if (Array.isArray(window.QURAN_DATA)) {
 
-            typeof verses !== "undefined" &&
-
-            Array.isArray(verses)
-
-        ) {
-
-            return verses;
+            return window.QURAN_DATA;
 
         }
 
@@ -511,9 +500,13 @@
 
         }
 
-        if (Array.isArray(window.QURAN_DATA)) {
+        if (typeof verses !== "undefined") {
 
-            return window.QURAN_DATA;
+            if (Array.isArray(verses)) {
+
+                return verses;
+
+            }
 
         }
 
@@ -521,10 +514,6 @@
 
     }
 
-
-    /* =====================================
-       09. СУРА МАЪЛУМОТЛАРИНИ ТЕКШИРИШ
-    ===================================== */
 
     function validateSurah(rows, surahNumber) {
 
@@ -546,9 +535,7 @@
 
         }
 
-        for (let index = 0; index < rows.length; index++) {
-
-            const row = rows[index];
+        for (const row of rows) {
 
             if (!Array.isArray(row)) {
 
@@ -582,9 +569,7 @@
 
             if (
 
-                row[2] !== undefined &&
-
-                row[2] !== null &&
+                row[2] != null &&
 
                 typeof row[2] !== "string"
 
@@ -602,15 +587,10 @@
 
 
     /* =====================================
-       10. МУТОЛАА ОЙНАСИНИ ЯРАТИШ
+       10. МУТОЛАА ОЙНАСИ
     ===================================== */
 
-    const existingReader = document.getElementById(
-        "qr"
-    );
-
-
-    if (existingReader) {
+    if (document.getElementById("qr")) {
 
         return;
 
@@ -618,11 +598,15 @@
 
 
     const reader = document.createElement(
+
         "dialog"
+
     );
 
 
     reader.id = "qr";
+
+    reader.className = "quran-reader-v3";
 
     reader.setAttribute(
 
@@ -635,7 +619,7 @@
 
     reader.innerHTML = `
 
-        <header>
+        <header class="qr-header">
 
             <select
                 id="qrSurahSelect"
@@ -652,7 +636,6 @@
                 required
                 inputmode="numeric"
                 aria-label="Оят рақами"
-                title="Оят рақами"
             >
 
             <button
@@ -665,7 +648,7 @@
             <button
                 type="button"
                 id="qrCloseButton"
-                aria-label="Мутолаа ойнасини ёпиш"
+                aria-label="Қуръон ойнасини ёпиш"
                 title="Ёпиш"
             >
                 ×
@@ -674,56 +657,44 @@
         </header>
 
 
-        <aside>
+        <aside class="qr-controls">
 
             <select
                 id="qrJuzSelect"
                 aria-label="Порани танланг"
-            >
-
-                <option value="">
-                    Пора
-                </option>
-
-            </select>
-
+            ></select>
 
             <button
                 type="button"
                 id="qrFontMinus"
-                aria-label="Арабча ҳарфларни кичрайтириш"
-                title="Ҳарфларни кичрайтириш"
+                aria-label="Ҳарфларни кичрайтириш"
             >
-                A−
+                А−
             </button>
-
 
             <button
                 type="button"
                 id="qrFontPlus"
-                aria-label="Арабча ҳарфларни катталаштириш"
-                title="Ҳарфларни катталаштириш"
+                aria-label="Ҳарфларни катталаштириш"
             >
-                A+
+                А+
             </button>
 
+            <button
+                type="button"
+                id="qrFontReset"
+                aria-label="Ҳарф ўлчамини тиклаш"
+            >
+                ↺
+            </button>
 
             <button
                 type="button"
                 id="qrBookmarks"
+                aria-expanded="false"
             >
                 ☆ Хатчўплар
             </button>
-
-
-            <button
-                type="button"
-                id="qrTranslation"
-                aria-pressed="true"
-            >
-                Таржимани яшириш
-            </button>
-
 
             <button
                 type="button"
@@ -733,7 +704,38 @@
             </button>
 
 
+            <div class="qr-reading-modes">
+
+                <button
+                    type="button"
+                    id="qrArabicMode"
+                    class="qr-mode-button active"
+                    aria-pressed="true"
+                >
+                    Фақат арабча
+                </button>
+
+                <button
+                    type="button"
+                    id="qrTranslation"
+                    class="qr-mode-button"
+                    aria-pressed="false"
+                >
+                    Арабча + таржима
+                </button>
+
+            </div>
+
+
             <p id="qrSurahInfo"></p>
+
+
+            <p class="qr-help">
+
+                Таржимани кўриш учун керакли
+                оят устига босинг.
+
+            </p>
 
 
             <p id="qrSource">
@@ -750,17 +752,7 @@
                 </a>
 
                 · Алоуддин Мансур таржимаси
-
                 · 1.0.1
-
-            </p>
-
-
-            <p>
-
-                Мутолаа жойини сақлаш учун тегишли
-                оят ёнидаги «Шу ерда тўхтадим»
-                тугмасини босинг.
 
             </p>
 
@@ -782,10 +774,14 @@
         </aside>
 
 
-        <section
-            id="qrVerseList"
-            aria-label="Қуръон оятлари"
-        ></section>
+        <div class="qr-main-layout">
+
+            <section
+                id="qrVerseList"
+                aria-label="Қуръон оятлари"
+            ></section>
+
+        </div>
 
 
         <aside id="qrBottomNavigation">
@@ -820,84 +816,246 @@
 
 
     /* =====================================
-       11. БОШҚАРУВ ЭЛЕМЕНТЛАРИ
+       11. АЛОҲИДА ТАРЖИМА ОЙНАСИ
     ===================================== */
 
-    const surahSelect = reader.querySelector(
-        "#qrSurahSelect"
+    const translationPanel = document.createElement(
+
+        "dialog"
+
     );
 
-    const ayahInput = reader.querySelector(
-        "#qrAyahInput"
+    translationPanel.id = "qrTranslationPanel";
+
+    translationPanel.className =
+
+        "qr-translation-panel";
+
+
+    translationPanel.setAttribute(
+
+        "aria-labelledby",
+
+        "qrTranslationTitle"
+
     );
 
-    const juzSelect = reader.querySelector(
-        "#qrJuzSelect"
-    );
 
-    const goButton = reader.querySelector(
-        "#qrGoButton"
-    );
+    translationPanel.innerHTML = `
 
-    const closeButton = reader.querySelector(
-        "#qrCloseButton"
-    );
+        <div class="qr-panel-header">
 
-    const fontMinusButton = reader.querySelector(
-        "#qrFontMinus"
-    );
+            <h3 id="qrTranslationTitle">
 
-    const fontPlusButton = reader.querySelector(
-        "#qrFontPlus"
-    );
+                Оят таржимаси
 
-    const bookmarksButton = reader.querySelector(
-        "#qrBookmarks"
-    );
+            </h3>
 
-    const translationButton = reader.querySelector(
-        "#qrTranslation"
-    );
+            <button
+                type="button"
+                id="qrPanelClose"
+                aria-label="Таржимани ёпиш"
+            >
+                ×
+            </button>
 
-    const resumeButton = reader.querySelector(
-        "#qrResume"
-    );
+        </div>
 
-    const sourceLink = reader.querySelector(
-        "#qrSourceLink"
-    );
 
-    const surahInfo = reader.querySelector(
-        "#qrSurahInfo"
-    );
+        <div class="qr-panel-content">
 
-    const messageBox = reader.querySelector(
-        "#qrMessage"
-    );
+            <div class="qr-panel-ornament">
+                ۞
+            </div>
 
-    const bookmarkList = reader.querySelector(
-        "#qrBookmarkList"
-    );
+            <p
+                id="qrPanelArabic"
+                lang="ar"
+                dir="rtl"
+            ></p>
 
-    const verseList = reader.querySelector(
-        "#qrVerseList"
-    );
 
-    const previousButton = reader.querySelector(
-        "#qrPreviousSurah"
-    );
+            <div class="qr-panel-divider"></div>
 
-    const nextButton = reader.querySelector(
-        "#qrNextSurah"
-    );
 
-    const topButton = reader.querySelector(
-        "#qrTopButton"
-    );
+            <h4>
+                Маънолар таржимаси
+            </h4>
+
+
+            <p
+                id="qrPanelTranslation"
+                lang="uz-Cyrl"
+                dir="ltr"
+            ></p>
+
+
+            <details
+                id="qrPanelNotes"
+                hidden
+            >
+
+                <summary>
+                    Изоҳ
+                </summary>
+
+                <p id="qrPanelFootnotes"></p>
+
+            </details>
+
+
+            <div class="qr-panel-source">
+
+                <p>
+                    Алоуддин Мансур таржимаси
+                </p>
+
+                <a
+                    id="qrPanelSourceLink"
+                    href="https://quranenc.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    QuranEnc.com · 1.0.1 ↗
+                </a>
+
+            </div>
+
+
+            <div class="qr-panel-actions">
+
+                <button
+                    type="button"
+                    id="qrPanelSave"
+                >
+                    ☆ Сақлаш
+                </button>
+
+
+                <button
+                    type="button"
+                    id="qrPanelStop"
+                >
+                    Шу ерда тўхтадим
+                </button>
+
+            </div>
+
+
+            <div class="qr-panel-navigation">
+
+                <button
+                    type="button"
+                    id="qrPanelPrevious"
+                >
+                    ← Олдинги оят
+                </button>
+
+                <button
+                    type="button"
+                    id="qrPanelNext"
+                >
+                    Кейинги оят →
+                </button>
+
+            </div>
+
+
+            <p
+                id="qrPanelMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </div>
+
+    `;
+
+
+    document.body.append(translationPanel);
 
 
     /* =====================================
-       12. ЁРДАМЧИ ЭЛЕМЕНТ ЯРАТИШ
+       12. БОШҚАРУВ ЭЛЕМЕНТЛАРИ
+    ===================================== */
+
+    const get = (id) => {
+
+        return document.getElementById(id);
+
+    };
+
+
+    const surahSelect = get("qrSurahSelect");
+
+    const ayahInput = get("qrAyahInput");
+
+    const juzSelect = get("qrJuzSelect");
+
+    const goButton = get("qrGoButton");
+
+    const closeButton = get("qrCloseButton");
+
+    const fontMinus = get("qrFontMinus");
+
+    const fontPlus = get("qrFontPlus");
+
+    const fontReset = get("qrFontReset");
+
+    const bookmarksButton = get("qrBookmarks");
+
+    const resumeButton = get("qrResume");
+
+    const arabicModeButton = get("qrArabicMode");
+
+    const translationButton = get("qrTranslation");
+
+    const surahInfo = get("qrSurahInfo");
+
+    const sourceLink = get("qrSourceLink");
+
+    const messageBox = get("qrMessage");
+
+    const bookmarkList = get("qrBookmarkList");
+
+    const verseList = get("qrVerseList");
+
+    const previousButton = get("qrPreviousSurah");
+
+    const nextButton = get("qrNextSurah");
+
+    const topButton = get("qrTopButton");
+
+
+    /* ТАРЖИМА ПАНЕЛИ */
+
+    const panelTitle = get("qrTranslationTitle");
+
+    const panelArabic = get("qrPanelArabic");
+
+    const panelTranslation = get("qrPanelTranslation");
+
+    const panelNotes = get("qrPanelNotes");
+
+    const panelFootnotes = get("qrPanelFootnotes");
+
+    const panelSave = get("qrPanelSave");
+
+    const panelStop = get("qrPanelStop");
+
+    const panelClose = get("qrPanelClose");
+
+    const panelPrevious = get("qrPanelPrevious");
+
+    const panelNext = get("qrPanelNext");
+
+    const panelSource = get("qrPanelSourceLink");
+
+    const panelMessage = get("qrPanelMessage");
+
+
+    /* =====================================
+       13. ЁРДАМЧИ ЭЛЕМЕНТЛАР
     ===================================== */
 
     function createElement(
@@ -911,7 +1069,9 @@
     ) {
 
         const element = document.createElement(
+
             tag
+
         );
 
         element.textContent = text;
@@ -927,7 +1087,13 @@
     }
 
 
-    function createButton(text, className = "") {
+    function createButton(
+
+        text,
+
+        className = ""
+
+    ) {
 
         const button = createElement(
 
@@ -947,7 +1113,7 @@
 
 
     /* =====================================
-       13. СУРАЛАР РЎЙХАТИНИ ЧИҚАРИШ
+       14. СУРАЛАР РЎЙХАТИ
     ===================================== */
 
     function populateSurahs() {
@@ -956,17 +1122,17 @@
 
         surahNames.forEach((name, index) => {
 
-            const number = index + 1;
-
             const option = document.createElement(
+
                 "option"
+
             );
 
-            option.value = String(number);
+            option.value = String(index + 1);
 
             option.textContent =
 
-                number +
+                (index + 1) +
 
                 ". " +
 
@@ -980,35 +1146,39 @@
 
 
     /* =====================================
-       14. ПОРАЛАР РЎЙХАТИНИ ЧИҚАРИШ
+       15. ПОРА РЎЙХАТИ
     ===================================== */
 
     function populateJuz() {
 
         juzSelect.replaceChildren();
 
-        const placeholder = document.createElement(
-            "option"
+        const placeholder = createElement(
+
+            "option",
+
+            "Пора"
+
         );
 
         placeholder.value = "";
 
-        placeholder.textContent = "Пора";
-
         juzSelect.append(placeholder);
 
 
-        juzStarts.forEach((item) => {
+        juzStarts.forEach((item, index) => {
 
             const option = document.createElement(
+
                 "option"
+
             );
 
-            option.value = String(item.juz);
+            option.value = String(index + 1);
 
             option.textContent =
 
-                item.juz +
+                (index + 1) +
 
                 "-пора";
 
@@ -1020,38 +1190,38 @@
 
 
     /* =====================================
-       15. ОЯТНИНГ ҚАЙСИ ПОРАДА ЭКАНИ
+       16. ПОРА РАҚАМИНИ АНИҚЛАШ
     ===================================== */
 
     function getJuzNumber(surah, ayah) {
 
         let result = 1;
 
-        for (const item of juzStarts) {
+        juzStarts.forEach((item, index) => {
 
-            const reached =
+            const startSurah = item[0];
 
-                surah > item.surah ||
+            const startAyah = item[1];
+
+            if (
+
+                surah > startSurah ||
 
                 (
 
-                    surah === item.surah &&
+                    surah === startSurah &&
 
-                    ayah >= item.ayah
+                    ayah >= startAyah
 
-                );
+                )
 
-            if (reached) {
+            ) {
 
-                result = item.juz;
-
-            } else {
-
-                break;
+                result = index + 1;
 
             }
 
-        }
+        });
 
         return result;
 
@@ -1059,10 +1229,16 @@
 
 
     /* =====================================
-       16. БИЛДИРИШНОМАЛАР
+       17. БИЛДИРИШНОМА
     ===================================== */
 
-    function showMessage(message, permanent = false) {
+    function showMessage(
+
+        message,
+
+        permanent = false
+
+    ) {
 
         clearTimeout(messageTimer);
 
@@ -1091,7 +1267,7 @@
 
 
     /* =====================================
-       17. ҲАРФ ЎЛЧАМИНИ БОШҚАРИШ
+       18. ҲАРФ ЎЛЧАМИ
     ===================================== */
 
     function applyFontSize() {
@@ -1104,29 +1280,39 @@
 
         );
 
-        fontMinusButton.disabled =
+        translationPanel.style.setProperty(
+
+            "--arab",
+
+            fontSize + "px"
+
+        );
+
+        fontMinus.disabled =
 
             fontSize <= MIN_FONT_SIZE;
 
-        fontPlusButton.disabled =
+        fontPlus.disabled =
 
             fontSize >= MAX_FONT_SIZE;
 
-        fontMinusButton.title =
 
-            "Кичрайтириш. Жорий ўлчам " +
+        fontMinus.title =
 
-            fontSize +
-
-            " пиксел";
-
-        fontPlusButton.title =
-
-            "Катталаштириш. Жорий ўлчам " +
+            "Кичрайтириш · " +
 
             fontSize +
 
-            " пиксел";
+            " px";
+
+
+        fontPlus.title =
+
+            "Катталаштириш · " +
+
+            fontSize +
+
+            " px";
 
     }
 
@@ -1149,13 +1335,7 @@
 
         applyFontSize();
 
-        saveStorage(
-
-            "size",
-
-            fontSize
-
-        );
+        saveStorage("size", fontSize);
 
         showMessage(
 
@@ -1170,67 +1350,144 @@
     }
 
 
-    fontMinusButton.addEventListener(
+    fontMinus.addEventListener("click", () => {
 
-        "click",
+        changeFontSize(-FONT_STEP);
 
-        () => {
-
-            changeFontSize(-FONT_STEP);
-
-        }
-
-    );
+    });
 
 
-    fontPlusButton.addEventListener(
+    fontPlus.addEventListener("click", () => {
 
-        "click",
+        changeFontSize(FONT_STEP);
 
-        () => {
-
-            changeFontSize(FONT_STEP);
-
-        }
-
-    );
+    });
 
 
-    /* =====================================
-       18. ТАРЖИМАНИ КЎРСАТИШ ВА ЯШИРИШ
-    ===================================== */
+    fontReset.addEventListener("click", () => {
 
-    function applyTranslationVisibility() {
+        fontSize = DEFAULT_FONT_SIZE;
 
-        const elements = verseList.querySelectorAll(
+        applyFontSize();
 
-            ".qr-translation, .qr-footnotes"
+        saveStorage("size", fontSize);
+
+        showMessage(
+
+            "Ҳарф ўлчами тикланди."
 
         );
 
-        elements.forEach((element) => {
+    });
 
-            element.hidden = !translationVisible;
 
-        });
+    /* =====================================
+       19. ЎҚИШ РЕЖИМИ
+    ===================================== */
 
-        translationButton.textContent =
+    function updateModeButtons() {
 
-            translationVisible
+        const arabicOnly =
 
-                ? "Таржимани яшириш"
+            readingMode === "arabic";
 
-                : "Таржимани кўрсатиш";
+
+        arabicModeButton.classList.toggle(
+
+            "active",
+
+            arabicOnly
+
+        );
+
+
+        translationButton.classList.toggle(
+
+            "active",
+
+            !arabicOnly
+
+        );
+
+
+        arabicModeButton.setAttribute(
+
+            "aria-pressed",
+
+            String(arabicOnly)
+
+        );
+
 
         translationButton.setAttribute(
 
             "aria-pressed",
 
-            String(translationVisible)
+            String(!arabicOnly)
+
+        );
+
+
+        reader.classList.toggle(
+
+            "qr-arabic-only",
+
+            arabicOnly
+
+        );
+
+
+        reader.classList.toggle(
+
+            "qr-with-translation",
+
+            !arabicOnly
 
         );
 
     }
+
+
+    function setReadingMode(mode) {
+
+        if (
+
+            mode !== "arabic" &&
+
+            mode !== "translation"
+
+        ) {
+
+            return;
+
+        }
+
+        readingMode = mode;
+
+        updateModeButtons();
+
+        readSurah(
+
+            currentSurah,
+
+            currentAyah
+
+        );
+
+    }
+
+
+    arabicModeButton.addEventListener(
+
+        "click",
+
+        () => {
+
+            setReadingMode("arabic");
+
+        }
+
+    );
 
 
     translationButton.addEventListener(
@@ -1239,17 +1496,7 @@
 
         () => {
 
-            translationVisible = !translationVisible;
-
-            applyTranslationVisibility();
-
-            saveStorage(
-
-                "translation-visible",
-
-                translationVisible
-
-            );
+            setReadingMode("translation");
 
         }
 
@@ -1257,103 +1504,38 @@
 
 
     /* =====================================
-       19. ХАТЧЎПЛАР СОНИ
+       20. ХАТЧЎПЛАР
     ===================================== */
 
     function updateBookmarkCount() {
 
-        if (bookmarks.size === 0) {
+        bookmarksButton.textContent =
 
-            bookmarksButton.textContent =
+            bookmarks.size > 0
 
-                "☆ Хатчўплар";
+                ? "★ Хатчўплар (" +
 
-        } else {
+                  bookmarks.size +
 
-            bookmarksButton.textContent =
+                  ")"
 
-                "★ Хатчўплар (" +
-
-                bookmarks.size +
-
-                ")";
-
-        }
+                : "☆ Хатчўплар";
 
     }
 
 
-    /* =====================================
-       20. ХАТЧЎП ТУГМАСИ ҲОЛАТИ
-    ===================================== */
+    function toggleBookmark(reference) {
 
-    function updateBookmarkButton(
-
-        button,
-
-        reference
-
-    ) {
-
-        const saved = bookmarks.has(reference);
-
-        button.textContent = saved
-
-            ? "★ Сақланган"
-
-            : "☆ Сақлаш";
-
-        button.setAttribute(
-
-            "aria-pressed",
-
-            String(saved)
-
-        );
-
-        button.title = saved
-
-            ? "Хатчўпдан олиб ташлаш"
-
-            : "Оятни сақлаш";
-
-        button.setAttribute(
-
-            "aria-label",
-
-            reference +
-
-            " — " +
-
-            button.title
-
-        );
-
-    }
-
-
-    /* =====================================
-       21. ХАТЧЎП ҚЎШИШ ЁКИ ОЛИБ ТАШЛАШ
-    ===================================== */
-
-    function toggleBookmark(
-
-        reference,
-
-        button
-
-    ) {
-
-        const parsed = parseReference(reference);
-
-        if (!parsed) {
+        if (!parseReference(reference)) {
 
             return;
 
         }
 
         const alreadySaved = bookmarks.has(
+
             reference
+
         );
 
 
@@ -1368,7 +1550,7 @@
         }
 
 
-        const persisted = saveStorage(
+        const saved = saveStorage(
 
             "marks",
 
@@ -1377,15 +1559,11 @@
         );
 
 
-        updateBookmarkButton(
-
-            button,
-
-            reference
-
-        );
-
         updateBookmarkCount();
+
+        updateVerseAppearance();
+
+        updatePanelButtons();
 
 
         if (!bookmarkList.hidden) {
@@ -1395,25 +1573,140 @@
         }
 
 
-        if (!persisted) {
+        const text = !saved
 
-            button.title =
+            ? "Ўзгариш фақат жорий сеансда сақланди."
 
-                "Ўзгариш фақат жорий сеансда сақланди.";
+            : alreadySaved
 
-            button.textContent =
+                ? "Оят хатчўпдан олиб ташланди."
 
-                alreadySaved
+                : "Оят хатчўпга сақланди.";
 
-                    ? "☆ Олиб ташланди"
 
-                    : "★ Жорий сеансда";
+        if (translationPanel.open) {
+
+            panelMessage.textContent = text;
+
+        } else {
+
+            showMessage(text);
+
+        }
+
+    }
+
+
+    /* =====================================
+       21. ОХИРГИ МУТОЛАА ЖОЙИ
+    ===================================== */
+
+    function saveLastRead(reference) {
+
+        if (!parseReference(reference)) {
 
             return;
 
         }
 
+        lastRead = reference;
+
+        const saved = saveStorage(
+
+            "last",
+
+            reference
+
+        );
+
+        updateResumeButton();
+
+        updatePanelButtons();
+
+        updateVerseAppearance();
+
+
+        const text = saved
+
+            ? "Мутолаа жойи сақланди."
+
+            : "Фақат жорий сеансда сақланди.";
+
+
+        if (translationPanel.open) {
+
+            panelMessage.textContent = text;
+
+        } else {
+
+            showMessage(text);
+
+        }
+
     }
+
+
+    function updateResumeButton() {
+
+        const parsed = parseReference(lastRead);
+
+        if (!parsed) {
+
+            return;
+
+        }
+
+        resumeButton.textContent =
+
+            "Давом · " +
+
+            parsed.surah +
+
+            ":" +
+
+            parsed.ayah;
+
+
+        resumeButton.title =
+
+            surahNames[parsed.surah - 1] +
+
+            " сураси, " +
+
+            parsed.ayah +
+
+            "-оят";
+
+    }
+
+
+    resumeButton.addEventListener(
+
+        "click",
+
+        () => {
+
+            const parsed = parseReference(
+
+                lastRead
+
+            );
+
+            if (parsed) {
+
+                readSurah(
+
+                    parsed.surah,
+
+                    parsed.ayah
+
+                );
+
+            }
+
+        }
+
+    );
 
 
     /* =====================================
@@ -1424,67 +1717,66 @@
 
         bookmarkList.replaceChildren();
 
+
         if (bookmarks.size === 0) {
 
             bookmarkList.textContent =
 
-                "Ҳозирча сақланган оятлар мавжуд эмас.";
+                "Ҳозирча сақланган оятлар йўқ.";
 
             return;
 
         }
 
 
-        const sortedBookmarks = [
+        const sorted = [...bookmarks].sort(
 
-            ...bookmarks
+            (a, b) => {
 
-        ].sort((first, second) => {
+                const first = parseReference(a);
 
-            const a = parseReference(first);
+                const second = parseReference(b);
 
-            const b = parseReference(second);
+                return (
 
-            return (
+                    first.surah - second.surah ||
 
-                a.surah - b.surah ||
+                    first.ayah - second.ayah
 
-                a.ayah - b.ayah
+                );
 
-            );
+            }
 
-        });
+        );
 
 
-        sortedBookmarks.forEach((reference) => {
+        sorted.forEach((reference) => {
 
-            const parsed = parseReference(
+            const item = parseReference(
+
                 reference
+
             );
 
-            if (!parsed) {
+            if (!item) {
 
                 return;
 
             }
 
-            const surahName = surahNames[
-
-                parsed.surah - 1
-
-            ];
 
             const button = createButton(
 
-                surahName +
+                surahNames[item.surah - 1] +
 
                 " · " +
 
-                parsed.ayah +
+                item.ayah +
 
                 "-оят"
 
             );
+
 
             button.addEventListener(
 
@@ -1504,9 +1796,9 @@
 
                     readSurah(
 
-                        parsed.surah,
+                        item.surah,
 
-                        parsed.ayah
+                        item.ayah
 
                     );
 
@@ -1514,20 +1806,12 @@
 
             );
 
+
             bookmarkList.append(button);
 
         });
 
     }
-
-
-    bookmarksButton.setAttribute(
-
-        "aria-expanded",
-
-        "false"
-
-    );
 
 
     bookmarksButton.addEventListener(
@@ -1560,140 +1844,476 @@
 
 
     /* =====================================
-       23. ОХИРГИ ЎҚИЛГАН ОЯТ
+       23. ОЯТЛАРНИНГ КЎРИНИШИ
     ===================================== */
 
-    function updateLastReadButtons() {
+    function updateVerseAppearance() {
 
-        const buttons = verseList.querySelectorAll(
-            ".stop"
+        const elements = verseList.querySelectorAll(
+
+            "[data-reference]"
+
         );
 
-        buttons.forEach((button) => {
 
-            const selected =
+        elements.forEach((element) => {
 
-                button.dataset.reference === lastRead;
+            const reference =
 
-            button.textContent = selected
+                element.dataset.reference;
 
-                ? "✓ Ўқиш белгиси"
 
-                : "Шу ерда тўхтадим";
+            const isSaved = bookmarks.has(
 
-            button.setAttribute(
-
-                "aria-pressed",
-
-                String(selected)
+                reference
 
             );
+
+
+            const isLast =
+
+                reference === lastRead;
+
+
+            element.classList.toggle(
+
+                "qr-bookmarked",
+
+                isSaved
+
+            );
+
+
+            element.classList.toggle(
+
+                "qr-last-read",
+
+                isLast
+
+            );
+
+
+            if (
+
+                element.classList.contains(
+
+                    "qr-save-button"
+
+                )
+
+            ) {
+
+                element.textContent = isSaved
+
+                    ? "★ Сақланган"
+
+                    : "☆ Сақлаш";
+
+                element.setAttribute(
+
+                    "aria-pressed",
+
+                    String(isSaved)
+
+                );
+
+            }
+
+
+            if (
+
+                element.classList.contains(
+
+                    "qr-stop-button"
+
+                )
+
+            ) {
+
+                element.textContent = isLast
+
+                    ? "✓ Ўқиш белгиси"
+
+                    : "Шу ерда тўхтадим";
+
+                element.setAttribute(
+
+                    "aria-pressed",
+
+                    String(isLast)
+
+                );
+
+            }
 
         });
 
     }
 
 
-    function saveLastRead(reference, button) {
+    /* =====================================
+       24. ТАРЖИМА ПАНЕЛИ ТУГМАЛАРИ
+    ===================================== */
 
-        const parsed = parseReference(reference);
+    function updatePanelButtons() {
 
-        if (!parsed) {
+        if (selectedAyah === null) {
 
             return;
 
         }
 
-        lastRead = reference;
 
-        const persisted = saveStorage(
+        const reference =
 
-            "last",
+            currentSurah +
 
-            lastRead
+            ":" +
+
+            selectedAyah;
+
+
+        const isSaved = bookmarks.has(
+
+            reference
 
         );
 
-        updateLastReadButtons();
 
-        updateResumeButton();
+        panelSave.textContent = isSaved
+
+            ? "★ Сақланган"
+
+            : "☆ Сақлаш";
 
 
-        if (!persisted) {
+        panelSave.setAttribute(
 
-            button.textContent =
+            "aria-pressed",
 
-                "Фақат жорий сеансда";
+            String(isSaved)
 
-            return;
+        );
 
-        }
 
-        button.textContent =
+        panelStop.textContent =
 
-            "✓ Ўқиш жойи сақланди";
+            reference === lastRead
+
+                ? "✓ Ўқиш жойи сақланган"
+
+                : "Шу ерда тўхтадим";
+
+
+        panelPrevious.disabled =
+
+            selectedAyah <= 1;
+
+
+        panelNext.disabled =
+
+            selectedAyah >= currentRows.length;
 
     }
 
 
     /* =====================================
-       24. ДАВОМ ЭТТИРИШ ТУГМАСИ
+       25. БИТТА ОЯТ ТАРЖИМАСИНИ ОЧИШ
     ===================================== */
 
-    function updateResumeButton() {
+    function openAyahTranslation(ayahNumber) {
 
-        const parsed = parseReference(lastRead);
+        if (
 
-        if (!parsed) {
+            !isValidReference(
+
+                currentSurah,
+
+                ayahNumber
+
+            )
+
+        ) {
 
             return;
 
         }
 
-        resumeButton.textContent =
 
-            "Давом эттириш · " +
+        const row = currentRows[
 
-            parsed.surah +
+            ayahNumber - 1
+
+        ];
+
+
+        if (!row) {
+
+            return;
+
+        }
+
+
+        selectedAyah = ayahNumber;
+
+        currentAyah = ayahNumber;
+
+
+        const reference =
+
+            currentSurah +
 
             ":" +
 
-            parsed.ayah;
+            ayahNumber;
 
-        resumeButton.title =
 
-            surahNames[parsed.surah - 1] +
+        panelTitle.textContent =
 
-            " сураси, " +
+            surahNames[currentSurah - 1] +
 
-            parsed.ayah +
+            " сураси · " +
+
+            ayahNumber +
 
             "-оят";
+
+
+        /*
+           Манба матнлари ўзгартирилмайди.
+        */
+
+        panelArabic.textContent = row[0];
+
+        panelTranslation.textContent = row[1];
+
+        panelFootnotes.textContent = row[2] || "";
+
+
+        panelNotes.hidden =
+
+            !(row[2] || "").trim();
+
+
+        panelNotes.open = false;
+
+        panelMessage.textContent = "";
+
+
+        panelSource.href =
+
+            "https://quranenc.com/uz/browse/uzbek_mansour/" +
+
+            currentSurah +
+
+            "/" +
+
+            ayahNumber;
+
+
+        verseList.querySelectorAll(
+
+            ".qr-selected-ayah"
+
+        ).forEach((element) => {
+
+            element.classList.remove(
+
+                "qr-selected-ayah"
+
+            );
+
+        });
+
+
+        const selectedElement = get(
+
+            "ayah-" +
+
+            currentSurah +
+
+            "-" +
+
+            ayahNumber
+
+        );
+
+
+        if (selectedElement) {
+
+            selectedElement.classList.add(
+
+                "qr-selected-ayah"
+
+            );
+
+        }
+
+
+        ayahInput.value = String(ayahNumber);
+
+
+        updatePanelButtons();
+
+
+        if (!translationPanel.open) {
+
+            translationPanel.showModal();
+
+        }
+
+
+        translationPanel.scrollTop = 0;
+
+
+        console.info(
+
+            "Таржима очилди:",
+
+            reference
+
+        );
 
     }
 
 
-    resumeButton.addEventListener(
+    /* =====================================
+       26. ТАРЖИМА ПАНЕЛИНИ ЁПИШ
+    ===================================== */
+
+    function closeTranslationPanel() {
+
+        if (translationPanel.open) {
+
+            translationPanel.close();
+
+        }
+
+    }
+
+
+    panelClose.addEventListener(
 
         "click",
 
+        closeTranslationPanel
+
+    );
+
+
+    translationPanel.addEventListener(
+
+        "close",
+
         () => {
 
-            const parsed = parseReference(
-                lastRead
-            );
+            verseList.querySelectorAll(
 
-            if (!parsed) {
+                ".qr-selected-ayah"
+
+            ).forEach((element) => {
+
+                element.classList.remove(
+
+                    "qr-selected-ayah"
+
+                );
+
+            });
+
+        }
+
+    );
+
+
+    translationPanel.addEventListener(
+
+        "click",
+
+        (event) => {
+
+            if (event.target !== translationPanel) {
 
                 return;
 
             }
 
-            readSurah(
+            const rect =
 
-                parsed.surah,
+                translationPanel.getBoundingClientRect();
 
-                parsed.ayah
+
+            if (
+
+                event.clientX < rect.left ||
+
+                event.clientX > rect.right ||
+
+                event.clientY < rect.top ||
+
+                event.clientY > rect.bottom
+
+            ) {
+
+                closeTranslationPanel();
+
+            }
+
+        }
+
+    );
+
+
+    /* =====================================
+       27. ПАНЕЛДА ОЯТНИ САҚЛАШ
+    ===================================== */
+
+    panelSave.addEventListener(
+
+        "click",
+
+        () => {
+
+            if (selectedAyah === null) {
+
+                return;
+
+            }
+
+            toggleBookmark(
+
+                currentSurah +
+
+                ":" +
+
+                selectedAyah
+
+            );
+
+        }
+
+    );
+
+
+    panelStop.addEventListener(
+
+        "click",
+
+        () => {
+
+            if (selectedAyah === null) {
+
+                return;
+
+            }
+
+            saveLastRead(
+
+                currentSurah +
+
+                ":" +
+
+                selectedAyah
 
             );
 
@@ -1703,280 +2323,682 @@
 
 
     /* =====================================
-       25. ОЯТ КАРТОЧКАСИНИ ЯРАТИШ
+       28. ПАНЕЛДА ОЯТЛАРАРО ЎТИШ
     ===================================== */
 
-    function createVerseCard(
+    panelPrevious.addEventListener(
 
-        surahNumber,
+        "click",
 
-        ayahNumber,
+        () => {
 
-        verseData
+            if (selectedAyah > 1) {
 
-    ) {
+                openAyahTranslation(
 
-        const reference =
+                    selectedAyah - 1
 
-            surahNumber +
+                );
 
-            ":" +
+            }
 
-            ayahNumber;
+        }
 
-
-        const arabicText = verseData[0];
-
-        const translationText = verseData[1];
-
-        const footnotesText = verseData[2] || "";
+    );
 
 
-        const article = document.createElement(
-            "article"
+    panelNext.addEventListener(
+
+        "click",
+
+        () => {
+
+            if (
+
+                selectedAyah !== null &&
+
+                selectedAyah < currentRows.length
+
+            ) {
+
+                openAyahTranslation(
+
+                    selectedAyah + 1
+
+                );
+
+            }
+
+        }
+
+    );
+
+
+    /* =====================================
+       29. СУРА САРЛАВҲАСИ
+    ===================================== */
+
+    function createSurahHeading(surahNumber) {
+
+        const heading = createElement(
+
+            "div",
+
+            "",
+
+            "qr-surah-heading"
+
         );
 
 
-        article.id =
+        const leftOrnament = createElement(
 
-            "ayah-" +
+            "span",
 
-            surahNumber +
+            "۞",
 
-            "-" +
+            "qr-heading-ornament"
 
-            ayahNumber;
-
-
-        article.dataset.reference = reference;
-
-        article.tabIndex = -1;
+        );
 
 
-        article.setAttribute(
+        const title = createElement(
 
-            "aria-label",
+            "h2",
 
             surahNames[surahNumber - 1] +
 
-            " сураси, " +
+            " сураси",
 
-            ayahNumber +
-
-            "-оят"
+            "qr-surah-title"
 
         );
 
 
-        /* ОЯТ РАҚАМИ */
+        const rightOrnament = createElement(
 
-        const numberLabel = createElement(
+            "span",
 
-            "strong",
+            "۞",
 
-            reference
-
-        );
-
-
-        /* ХАТЧЎП ТУГМАСИ */
-
-        const bookmarkButton = createButton(
-
-            "☆ Сақлаш",
-
-            "qr-save"
+            "qr-heading-ornament"
 
         );
 
 
-        updateBookmarkButton(
+        leftOrnament.setAttribute(
 
-            bookmarkButton,
+            "aria-hidden",
 
-            reference
-
-        );
-
-
-        bookmarkButton.addEventListener(
-
-            "click",
-
-            () => {
-
-                toggleBookmark(
-
-                    reference,
-
-                    bookmarkButton
-
-                );
-
-            }
+            "true"
 
         );
 
 
-        /* ЎҚИШ ЖОЙИНИ САҚЛАШ */
+        rightOrnament.setAttribute(
 
-        const stopButton = createButton(
+            "aria-hidden",
 
-            "Шу ерда тўхтадим",
-
-            "stop"
-
-        );
-
-        stopButton.dataset.reference = reference;
-
-
-        if (lastRead === reference) {
-
-            stopButton.textContent =
-
-                "✓ Ўқиш белгиси";
-
-        }
-
-
-        stopButton.setAttribute(
-
-            "aria-pressed",
-
-            String(lastRead === reference)
+            "true"
 
         );
 
 
-        stopButton.addEventListener(
+        heading.append(
 
-            "click",
+            leftOrnament,
 
-            () => {
+            title,
 
-                saveLastRead(
-
-                    reference,
-
-                    stopButton
-
-                );
-
-            }
+            rightOrnament
 
         );
 
 
-        /* АРАБЧА АСЛ МАТН */
-
-        const arabicParagraph = createElement(
-
-            "p",
-
-            arabicText,
-
-            "qr-arabic"
-
-        );
-
-        arabicParagraph.lang = "ar";
-
-        arabicParagraph.dir = "rtl";
-
-
-        /* ЎЗБЕКЧА МАЪНОЛАР ТАРЖИМАСИ */
-
-        const translationParagraph = createElement(
-
-            "p",
-
-            translationText,
-
-            "qr-translation"
-
-        );
-
-        translationParagraph.lang = "uz-Cyrl";
-
-        translationParagraph.dir = "ltr";
-
-        translationParagraph.hidden =
-
-            !translationVisible;
-
-
-        /* КАРТОЧКАГА ЖОЙЛАШТИРИШ */
-
-        article.append(
-
-            numberLabel,
-
-            bookmarkButton,
-
-            stopButton,
-
-            arabicParagraph,
-
-            translationParagraph
-
-        );
-
-
-        /* ТАРЖИМА ИЗОҲЛАРИ */
-
-        if (footnotesText.trim() !== "") {
-
-            const details = document.createElement(
-                "details"
-            );
-
-            details.className = "qr-footnotes";
-
-            details.hidden = !translationVisible;
-
-
-            const summary = createElement(
-
-                "summary",
-
-                "Изоҳ"
-
-            );
-
-
-            const footnotes = createElement(
-
-                "p",
-
-                footnotesText
-
-            );
-
-            footnotes.lang = "uz-Cyrl";
-
-
-            details.append(
-
-                summary,
-
-                footnotes
-
-            );
-
-
-            article.append(details);
-
-        }
-
-
-        return article;
+        return heading;
 
     }
 
 
     /* =====================================
-       26. СУРА ҲАҚИДА МАЪЛУМОТ
+       30. МУСҲАФ КЎРИНИШИ
+       ФАҚАТ АРАБЧА
+    ===================================== */
+
+    function createMushafView(
+
+        surahNumber,
+
+        rows
+
+    ) {
+
+        const wrapper = createElement(
+
+            "div",
+
+            "",
+
+            "qr-mushaf-wrapper"
+
+        );
+
+
+        const heading = createSurahHeading(
+
+            surahNumber
+
+        );
+
+
+        wrapper.append(heading);
+
+
+        /*
+           Бисмиллаҳ матни Фотиҳа сурасининг
+           биринчи оятидан олинади.
+
+           Тавба сураси бошида кўрсатилмайди.
+           Фотиҳада такрорланмайди.
+        */
+
+        if (
+
+            surahNumber !== 1 &&
+
+            surahNumber !== 9
+
+        ) {
+
+            const bismillah = createElement(
+
+                "div",
+
+                "",
+
+                "qr-bismillah"
+
+            );
+
+
+            bismillah.lang = "ar";
+
+            bismillah.dir = "rtl";
+
+
+            const data = getQuranData();
+
+            const firstVerse = data?.[0]?.[0]?.[0];
+
+
+            if (firstVerse) {
+
+                bismillah.textContent = firstVerse;
+
+            } else if (
+
+                window.FiqhQuran &&
+
+                typeof window.FiqhQuran.loadSurah === "function"
+
+            ) {
+
+                window.FiqhQuran.loadSurah(1)
+
+                    .then((fatiha) => {
+
+                        if (
+
+                            bismillah.isConnected &&
+
+                            fatiha?.[0]?.[0]
+
+                        ) {
+
+                            bismillah.textContent =
+
+                                fatiha[0][0];
+
+                        }
+
+                    })
+
+                    .catch(() => {
+
+                        bismillah.remove();
+
+                    });
+
+            }
+
+
+            wrapper.append(bismillah);
+
+        }
+
+
+        const textContainer = createElement(
+
+            "div",
+
+            "",
+
+            "qr-mushaf-text"
+
+        );
+
+
+        textContainer.lang = "ar";
+
+        textContainer.dir = "rtl";
+
+
+        rows.forEach((row, index) => {
+
+            const ayahNumber = index + 1;
+
+
+            const reference =
+
+                surahNumber +
+
+                ":" +
+
+                ayahNumber;
+
+
+            const ayah = createElement(
+
+                "span",
+
+                "",
+
+                "qr-inline-ayah"
+
+            );
+
+
+            ayah.id =
+
+                "ayah-" +
+
+                surahNumber +
+
+                "-" +
+
+                ayahNumber;
+
+
+            ayah.dataset.reference = reference;
+
+            ayah.tabIndex = 0;
+
+
+            ayah.setAttribute(
+
+                "role",
+
+                "button"
+
+            );
+
+
+            ayah.setAttribute(
+
+                "aria-haspopup",
+
+                "dialog"
+
+            );
+
+
+            ayah.setAttribute(
+
+                "aria-label",
+
+                surahNames[surahNumber - 1] +
+
+                " сураси, " +
+
+                ayahNumber +
+
+                "-оят. Таржимани очиш"
+
+            );
+
+
+            /*
+               Арабча матн манбадан
+               ўзгаришсиз олинади.
+            */
+
+            const arabicText = createElement(
+
+                "span",
+
+                row[0],
+
+                "qr-ayah-text"
+
+            );
+
+
+            const number = createElement(
+
+                "span",
+
+                "۝" + toArabicNumber(ayahNumber),
+
+                "qr-ayah-number"
+
+            );
+
+
+            number.setAttribute(
+
+                "aria-hidden",
+
+                "true"
+
+            );
+
+
+            ayah.append(
+
+                arabicText,
+
+                document.createTextNode(" "),
+
+                number
+
+            );
+
+
+            ayah.addEventListener(
+
+                "click",
+
+                () => {
+
+                    openAyahTranslation(
+
+                        ayahNumber
+
+                    );
+
+                }
+
+            );
+
+
+            ayah.addEventListener(
+
+                "keydown",
+
+                (event) => {
+
+                    if (
+
+                        event.key === "Enter" ||
+
+                        event.key === " "
+
+                    ) {
+
+                        event.preventDefault();
+
+                        openAyahTranslation(
+
+                            ayahNumber
+
+                        );
+
+                    }
+
+                }
+
+            );
+
+
+            textContainer.append(
+
+                ayah,
+
+                document.createTextNode(" ")
+
+            );
+
+        });
+
+
+        wrapper.append(textContainer);
+
+
+        return wrapper;
+
+    }
+
+
+    /* =====================================
+       31. АРАБЧА ВА ТАРЖИМА РЕЖИМИ
+    ===================================== */
+
+    function createTranslatedView(
+
+        surahNumber,
+
+        rows
+
+    ) {
+
+        const fragment =
+
+            document.createDocumentFragment();
+
+
+        fragment.append(
+
+            createSurahHeading(surahNumber)
+
+        );
+
+
+        rows.forEach((row, index) => {
+
+            const ayahNumber = index + 1;
+
+
+            const reference =
+
+                surahNumber +
+
+                ":" +
+
+                ayahNumber;
+
+
+            const article = document.createElement(
+
+                "article"
+
+            );
+
+
+            article.id =
+
+                "ayah-" +
+
+                surahNumber +
+
+                "-" +
+
+                ayahNumber;
+
+
+            article.dataset.reference = reference;
+
+            article.tabIndex = -1;
+
+
+            const number = createElement(
+
+                "strong",
+
+                reference
+
+            );
+
+
+            const saveButton = createButton(
+
+                "☆ Сақлаш",
+
+                "qr-save-button"
+
+            );
+
+
+            saveButton.dataset.reference = reference;
+
+
+            saveButton.addEventListener(
+
+                "click",
+
+                () => {
+
+                    toggleBookmark(reference);
+
+                }
+
+            );
+
+
+            const stopButton = createButton(
+
+                "Шу ерда тўхтадим",
+
+                "stop qr-stop-button"
+
+            );
+
+
+            stopButton.dataset.reference = reference;
+
+
+            stopButton.addEventListener(
+
+                "click",
+
+                () => {
+
+                    saveLastRead(reference);
+
+                }
+
+            );
+
+
+            const arabic = createElement(
+
+                "p",
+
+                row[0],
+
+                "qr-arabic"
+
+            );
+
+
+            arabic.lang = "ar";
+
+            arabic.dir = "rtl";
+
+
+            const translation = createElement(
+
+                "p",
+
+                row[1],
+
+                "qr-translation"
+
+            );
+
+
+            translation.lang = "uz-Cyrl";
+
+            translation.dir = "ltr";
+
+
+            article.append(
+
+                number,
+
+                saveButton,
+
+                stopButton,
+
+                arabic,
+
+                translation
+
+            );
+
+
+            if ((row[2] || "").trim()) {
+
+                const details = document.createElement(
+
+                    "details"
+
+                );
+
+
+                const summary = createElement(
+
+                    "summary",
+
+                    "Изоҳ"
+
+                );
+
+
+                const note = createElement(
+
+                    "p",
+
+                    row[2]
+
+                );
+
+
+                details.append(
+
+                    summary,
+
+                    note
+
+                );
+
+
+                article.append(details);
+
+            }
+
+
+            fragment.append(article);
+
+        });
+
+
+        return fragment;
+
+    }
+
+
+    /* =====================================
+       32. СУРА МАЪЛУМОТЛАРИ
     ===================================== */
 
     function updateSurahInformation(
@@ -1987,17 +3009,12 @@
 
     ) {
 
-        const name = surahNames[
-
-            surahNumber - 1
-
-        ];
-
         const count = ayahCounts[
 
             surahNumber - 1
 
         ];
+
 
         const juzNumber = getJuzNumber(
 
@@ -2014,7 +3031,7 @@
 
             ". " +
 
-            name +
+            surahNames[surahNumber - 1] +
 
             " сураси · " +
 
@@ -2028,18 +3045,20 @@
 
 
         surahSelect.value = String(
+
             surahNumber
+
         );
+
 
         ayahInput.max = String(count);
 
-        ayahInput.value = String(
-            ayahNumber
-        );
+        ayahInput.value = String(ayahNumber);
 
-        juzSelect.value = String(
-            juzNumber
-        );
+        ayahInput.setCustomValidity("");
+
+
+        juzSelect.value = String(juzNumber);
 
 
         sourceLink.href =
@@ -2055,63 +3074,236 @@
 
         previousButton.disabled =
 
-            surahNumber <= 1;
+            surahNumber === 1;
 
 
         nextButton.disabled =
 
-            surahNumber >= 114;
+            surahNumber === 114;
 
 
-        if (surahNumber > 1) {
+        previousButton.textContent =
 
-            previousButton.textContent =
+            surahNumber > 1
 
-                "← " +
+                ? "← " +
 
-                surahNames[surahNumber - 2];
+                  surahNames[surahNumber - 2]
 
-        } else {
-
-            previousButton.textContent =
-
-                "← Олдинги сура";
-
-        }
+                : "← Олдинги сура";
 
 
-        if (surahNumber < 114) {
+        nextButton.textContent =
 
-            nextButton.textContent =
+            surahNumber < 114
 
-                surahNames[surahNumber] +
+                ? surahNames[surahNumber] +
 
-                " →";
+                  " →"
 
-        } else {
-
-            nextButton.textContent =
-
-                "Кейинги сура →";
-
-        }
+                : "Кейинги сура →";
 
     }
 
 
     /* =====================================
-       27. ХАТОЛИК ХАБАРИ
+       33. ОЯТГА АВТОМАТИК ЎТИШ
+    ===================================== */
+
+    function scrollToAyah(
+
+        surahNumber,
+
+        ayahNumber
+
+    ) {
+
+        if (ayahNumber === 1) {
+
+            reader.scrollTop = 0;
+
+            return;
+
+        }
+
+
+        const target = get(
+
+            "ayah-" +
+
+            surahNumber +
+
+            "-" +
+
+            ayahNumber
+
+        );
+
+
+        if (!target) {
+
+            return;
+
+        }
+
+
+        const header = reader.querySelector(
+
+            "header"
+
+        );
+
+
+        const headerHeight =
+
+            header?.offsetHeight || 0;
+
+
+        const targetRect =
+
+            target.getBoundingClientRect();
+
+
+        const readerRect =
+
+            reader.getBoundingClientRect();
+
+
+        const position =
+
+            reader.scrollTop +
+
+            targetRect.top -
+
+            readerRect.top -
+
+            headerHeight -
+
+            20;
+
+
+        reader.scrollTop = Math.max(
+
+            0,
+
+            position
+
+        );
+
+
+        target.focus({
+
+            preventScroll: true
+
+        });
+
+    }
+
+
+    /* =====================================
+       34. ЮКЛАШ ХАБАРИ
+    ===================================== */
+
+    function showLoading(surahNumber) {
+
+        const wrapper = createElement(
+
+            "div",
+
+            "",
+
+            "qr-loading"
+
+        );
+
+
+        /*
+           Мавжуд verses.js билан
+           такрорий сўровларни чеклаш.
+        */
+
+        wrapper.dataset.loadingSurah =
+
+            String(surahNumber);
+
+
+        const title = createElement(
+
+            "h3",
+
+            surahNames[surahNumber - 1] +
+
+            " сураси"
+
+        );
+
+
+        const text = createElement(
+
+            "p",
+
+            "Оятлар юкланмоқда…"
+
+        );
+
+
+        const progress = document.createElement(
+
+            "progress"
+
+        );
+
+
+        progress.setAttribute(
+
+            "aria-label",
+
+            "Оятлар юкланмоқда"
+
+        );
+
+
+        wrapper.append(
+
+            title,
+
+            text,
+
+            progress
+
+        );
+
+
+        verseList.replaceChildren(wrapper);
+
+        reader.scrollTop = 0;
+
+    }
+
+
+    /* =====================================
+       35. ХАТОЛИК ХАБАРИ
     ===================================== */
 
     function showReaderError(message) {
 
-        verseList.replaceChildren();
+        const wrapper = createElement(
 
-        const article = document.createElement(
-            "article"
+            "div",
+
+            "",
+
+            "qr-loading qr-error"
+
         );
 
-        const heading = createElement(
+
+        wrapper.dataset.loadingSurah =
+
+            String(currentSurah);
+
+
+        const title = createElement(
 
             "h3",
 
@@ -2119,7 +3311,8 @@
 
         );
 
-        const paragraph = createElement(
+
+        const text = createElement(
 
             "p",
 
@@ -2127,11 +3320,13 @@
 
         );
 
+
         const retryButton = createButton(
 
-            "Қайта текшириш"
+            "Қайта юклаш"
 
         );
+
 
         retryButton.addEventListener(
 
@@ -2151,17 +3346,19 @@
 
         );
 
-        article.append(
 
-            heading,
+        wrapper.append(
 
-            paragraph,
+            title,
+
+            text,
 
             retryButton
 
         );
 
-        verseList.append(article);
+
+        verseList.replaceChildren(wrapper);
 
         reader.scrollTop = 0;
 
@@ -2169,102 +3366,10 @@
 
 
     /* =====================================
-       28. КЕРАКЛИ ОЯТГА ЎТИШ
+       36. СУРАНИ ОЧИШ
     ===================================== */
 
-    function scrollToAyah(
-
-        surahNumber,
-
-        ayahNumber
-
-    ) {
-
-        const target = document.getElementById(
-
-            "ayah-" +
-
-            surahNumber +
-
-            "-" +
-
-            ayahNumber
-
-        );
-
-        if (!target) {
-
-            return;
-
-        }
-
-
-        if (ayahNumber === 1) {
-
-            reader.scrollTop = 0;
-
-            return;
-
-        }
-
-
-        const header = reader.querySelector(
-            "header"
-        );
-
-        const headerHeight = header
-
-            ? header.offsetHeight
-
-            : 0;
-
-
-        const targetRect =
-
-            target.getBoundingClientRect();
-
-
-        const readerRect =
-
-            reader.getBoundingClientRect();
-
-
-        const scrollPosition =
-
-            reader.scrollTop +
-
-            targetRect.top -
-
-            readerRect.top -
-
-            headerHeight -
-
-            8;
-
-
-        reader.scrollTop = Math.max(
-
-            0,
-
-            scrollPosition
-
-        );
-
-
-        target.focus({
-
-            preventScroll: true
-
-        });
-
-    }
-
-
-    /* =====================================
-       29. СУРАНИ ОЧИШ
-    ===================================== */
-
-    function readSurah(
+    async function readSurah(
 
         surahNumber = 1,
 
@@ -2302,15 +3407,25 @@
         }
 
 
+        const requestVersion = ++renderVersion;
+
+
         currentSurah = surahNumber;
 
         currentAyah = ayahNumber;
 
+        selectedAyah = null;
+
+        currentRows = [];
+
+
+        closeTranslationPanel();
 
         clearMessage();
 
 
         bookmarkList.hidden = true;
+
 
         bookmarksButton.setAttribute(
 
@@ -2330,58 +3445,108 @@
         );
 
 
-        const quranData = getQuranData();
+        updateModeButtons();
 
 
-        /* ҚУРЪОН БАЗАСИНИ ТЕКШИРИШ */
+        const data = getQuranData();
 
-        if (!quranData) {
 
-            showReaderError(
+        let rows = data?.[surahNumber - 1];
 
-                "Қуръони Карим маълумотлари ҳали "
-                + "юкланмаган. js/verses.js файли "
-                + "жойлаштирилганини текширинг. "
-                + "Файл жойлаштирилгандан кейин "
-                + "саҳифани қайта юкланг."
 
-            );
+        /* СУРА ҲАЛИ ЮКЛАНМАГАН БЎЛСА */
 
-            return;
+        if (!validateSurah(rows, surahNumber)) {
+
+            showLoading(surahNumber);
+
+
+            try {
+
+                if (
+
+                    !window.FiqhQuran ||
+
+                    typeof window.FiqhQuran.loadSurah
+
+                    !== "function"
+
+                ) {
+
+                    throw new Error(
+
+                        "Қуръон маълумотлар файли мавжуд эмас."
+
+                    );
+
+                }
+
+
+                rows = await window.FiqhQuran.loadSurah(
+
+                    surahNumber
+
+                );
+
+
+            } catch (error) {
+
+                if (requestVersion !== renderVersion) {
+
+                    return;
+
+                }
+
+
+                console.error(
+
+                    "Сура юклаш хатоси:",
+
+                    error
+
+                );
+
+
+                showReaderError(
+
+                    "Сурани юклаб бўлмади. "
+                    + "Интернет алоқасини ёки "
+                    + "Қуръон маълумотлар манбасини "
+                    + "текширинг."
+
+                );
+
+                return;
+
+            }
 
         }
 
 
-        if (quranData.length !== 114) {
+        /*
+           Эски сўров натижаси янги танланган
+           суранинг устига ёзилмаслиги учун.
+        */
 
-            showReaderError(
+        if (
 
-                "Қуръон маълумотлар базаси тўлиқ эмас. "
-                + "114 та сура мавжудлиги текширилиши керак."
+            requestVersion !== renderVersion ||
 
-            );
+            !reader.open
+
+        ) {
 
             return;
 
         }
-
-
-        const rows = quranData[
-
-            surahNumber - 1
-
-        ];
 
 
         if (!validateSurah(rows, surahNumber)) {
 
             showReaderError(
 
-                surahNames[surahNumber - 1] +
-
-                " сурасининг маълумотлари "
-                + "тўлиқ эмас ёки тузилиши нотўғри. "
-                + "Манба файлини текширинг."
+                "Оятлар сони ёки матн тузилиши "
+                + "текширувдан ўтмади."
 
             );
 
@@ -2390,36 +3555,44 @@
         }
 
 
-        /* ОЯТЛАРНИ ЯРАТИШ */
-
-        const fragment =
-
-            document.createDocumentFragment();
+        currentRows = rows;
 
 
-        rows.forEach((row, index) => {
+        /* ФАҚАТ АРАБЧА КЎРИНИШ */
 
-            const card = createVerseCard(
+        if (readingMode === "arabic") {
+
+            const mushaf = createMushafView(
 
                 surahNumber,
 
-                index + 1,
-
-                row
+                rows
 
             );
 
-            fragment.append(card);
+            verseList.replaceChildren(mushaf);
 
-        });
-
-
-        /* САҲИФАГА ЖОЙЛАШТИРИШ */
-
-        verseList.replaceChildren(fragment);
+        }
 
 
-        applyTranslationVisibility();
+        /* АРАБЧА ВА ТАРЖИМА КЎРИНИШИ */
+
+        else {
+
+            const translated = createTranslatedView(
+
+                surahNumber,
+
+                rows
+
+            );
+
+            verseList.replaceChildren(translated);
+
+        }
+
+
+        updateVerseAppearance();
 
         updateBookmarkCount();
 
@@ -2430,9 +3603,7 @@
 
             if (
 
-                currentSurah === surahNumber &&
-
-                currentAyah === ayahNumber &&
+                requestVersion === renderVersion &&
 
                 reader.open
 
@@ -2454,7 +3625,7 @@
 
 
     /* =====================================
-       30. СУРА ТАНЛАШ
+       37. СУРА ТАНЛАШ
     ===================================== */
 
     surahSelect.addEventListener(
@@ -2463,15 +3634,9 @@
 
         () => {
 
-            const selectedSurah = Number(
-
-                surahSelect.value
-
-            );
-
             readSurah(
 
-                selectedSurah,
+                Number(surahSelect.value),
 
                 1
 
@@ -2483,16 +3648,17 @@
 
 
     /* =====================================
-       31. ОЯТ РАҚАМИ БЎЙИЧА ЎТИШ
+       38. ОЯТ РАҚАМИ БЎЙИЧА ЎТИШ
     ===================================== */
 
-    function goToSelectedAyah() {
+    function goToAyah() {
 
         const surahNumber = Number(
 
             surahSelect.value
 
         );
+
 
         const ayahNumber = Number(
 
@@ -2513,17 +3679,11 @@
 
         ) {
 
-            const maxAyah = ayahCounts[
-
-                surahNumber - 1
-
-            ];
-
             ayahInput.setCustomValidity(
 
                 "1 дан " +
 
-                maxAyah +
+                ayahCounts[surahNumber - 1] +
 
                 " гача оят рақамини киритинг."
 
@@ -2554,7 +3714,7 @@
 
         "click",
 
-        goToSelectedAyah
+        goToAyah
 
     );
 
@@ -2582,7 +3742,7 @@
 
                 event.preventDefault();
 
-                goToSelectedAyah();
+                goToAyah();
 
             }
 
@@ -2592,7 +3752,7 @@
 
 
     /* =====================================
-       32. ПОРА БЎЙИЧА ЎТИШ
+       39. ПОРА БЎЙИЧА ЎТИШ
     ===================================== */
 
     juzSelect.addEventListener(
@@ -2601,21 +3761,19 @@
 
         () => {
 
-            const selectedJuz = Number(
+            const selected = Number(
 
                 juzSelect.value
 
             );
 
-            const item = juzStarts.find(
 
-                (entry) => {
+            const item = juzStarts[
 
-                    return entry.juz === selectedJuz;
+                selected - 1
 
-                }
+            ];
 
-            );
 
             if (!item) {
 
@@ -2623,11 +3781,12 @@
 
             }
 
+
             readSurah(
 
-                item.surah,
+                item[0],
 
-                item.ayah
+                item[1]
 
             );
 
@@ -2637,7 +3796,7 @@
 
 
     /* =====================================
-       33. ОЛДИНГИ СУРА
+       40. ОЛДИНГИ СУРА
     ===================================== */
 
     previousButton.addEventListener(
@@ -2646,19 +3805,17 @@
 
         () => {
 
-            if (currentSurah <= 1) {
+            if (currentSurah > 1) {
 
-                return;
+                readSurah(
+
+                    currentSurah - 1,
+
+                    1
+
+                );
 
             }
-
-            readSurah(
-
-                currentSurah - 1,
-
-                1
-
-            );
 
         }
 
@@ -2666,7 +3823,7 @@
 
 
     /* =====================================
-       34. КЕЙИНГИ СУРА
+       41. КЕЙИНГИ СУРА
     ===================================== */
 
     nextButton.addEventListener(
@@ -2675,19 +3832,17 @@
 
         () => {
 
-            if (currentSurah >= 114) {
+            if (currentSurah < 114) {
 
-                return;
+                readSurah(
+
+                    currentSurah + 1,
+
+                    1
+
+                );
 
             }
-
-            readSurah(
-
-                currentSurah + 1,
-
-                1
-
-            );
 
         }
 
@@ -2695,7 +3850,7 @@
 
 
     /* =====================================
-       35. ЮҚОРИГА ҚАЙТИШ
+       42. ЮҚОРИГА ҚАЙТИШ
     ===================================== */
 
     topButton.addEventListener(
@@ -2729,7 +3884,7 @@
 
 
     /* =====================================
-       36. ҚУРЪОН ОЙНАСИНИ ОЧИШ
+       43. ҚУРЪОН ОЙНАСИНИ ОЧИШ
     ===================================== */
 
     function openReader(event) {
@@ -2741,11 +3896,11 @@
         }
 
 
-        const pricingModal =
+        const pricingModal = get(
 
-            document.getElementById(
-                "pricingModal"
-            );
+            "pricingModal"
+
+        );
 
 
         if (pricingModal?.open) {
@@ -2755,11 +3910,11 @@
         }
 
 
-        const infoModal =
+        const infoModal = get(
 
-            document.getElementById(
-                "infoModal"
-            );
+            "infoModal"
+
+        );
 
 
         if (infoModal?.open) {
@@ -2769,18 +3924,18 @@
         }
 
 
-        const mobileMenu =
+        const mobileMenu = get(
 
-            document.getElementById(
-                "mobileMenu"
-            );
+            "mobileMenu"
+
+        );
 
 
-        const menuButton =
+        const menuButton = get(
 
-            document.getElementById(
-                "menuButton"
-            );
+            "menuButton"
+
+        );
 
 
         if (mobileMenu) {
@@ -2803,11 +3958,11 @@
         }
 
 
-        const searchPanel =
+        const searchPanel = get(
 
-            document.getElementById(
-                "searchPanel"
-            );
+            "searchPanel"
+
+        );
 
 
         if (searchPanel) {
@@ -2815,6 +3970,16 @@
             searchPanel.hidden = true;
 
         }
+
+
+        /*
+           ҚУРЪОН ҲАР САФАР
+           ФАҚАТ АРАБЧА ОЧИЛАДИ.
+        */
+
+        readingMode = "arabic";
+
+        updateModeButtons();
 
 
         if (!reader.open) {
@@ -2858,10 +4023,15 @@
 
 
     /* =====================================
-       37. ҚУРЪОН ОЙНАСИНИ ЁПИШ
+       44. ҚУРЪОН ОЙНАСИНИ ЁПИШ
     ===================================== */
 
     function closeReader() {
+
+        renderVersion++;
+
+        closeTranslationPanel();
+
 
         if (reader.open) {
 
@@ -2887,15 +4057,22 @@
 
         () => {
 
+            renderVersion++;
+
+            closeTranslationPanel();
+
+            clearMessage();
+
+
             document.body.classList.remove(
 
                 "quran-reader-open"
 
             );
 
-            clearMessage();
 
             bookmarkList.hidden = true;
+
 
             bookmarksButton.setAttribute(
 
@@ -2905,56 +4082,29 @@
 
             );
 
-        }
 
-    );
-
-
-    /* =====================================
-       38. ОЙНА ТАШҚАРИСИНИ БОСИБ ЁПИШ
-    ===================================== */
-
-    reader.addEventListener(
-
-        "click",
-
-        (event) => {
-
-            if (event.target !== reader) {
-
-                return;
-
-            }
-
-            const rect = reader.getBoundingClientRect();
-
-            const outside =
-
-                event.clientX < rect.left ||
-
-                event.clientX > rect.right ||
-
-                event.clientY < rect.top ||
-
-                event.clientY > rect.bottom;
-
-            if (outside) {
-
-                closeReader();
-
-            }
+            selectedAyah = null;
 
         }
 
     );
 
 
+    /*
+       Мутолаа вақтида саҳифа тасодифан
+       ёпилиб кетмаслиги учун асосий ойна
+       фақат × ёки Escape орқали ёпилади.
+    */
+
+
     /* =====================================
-       39. АСОСИЙ ЎҚИШ ТУГМАСИ
+       45. БОШ САҲИФАДАГИ ЎҚИШ ТУГМАСИ
     ===================================== */
 
-    const readQuranButton = document.getElementById(
+    const readQuranButton = get(
+
         "readQuran"
+
     );
 
 
@@ -2968,6 +4118,7 @@
 
         );
 
+
         readQuranButton.setAttribute(
 
             "aria-haspopup",
@@ -2975,6 +4126,7 @@
             "dialog"
 
         );
+
 
         readQuranButton.addEventListener(
 
@@ -2988,7 +4140,7 @@
 
 
     /* =====================================
-       40. БАРЧА ҚУРЪОН ҲАВОЛАЛАРИ
+       46. МЕНЮДАГИ ҚУРЪОН ҲАВОЛАЛАРИ
     ===================================== */
 
     const quranLinks = document.querySelectorAll(
@@ -3002,19 +4154,21 @@
 
         link.setAttribute(
 
+            "aria-controls",
+
+            "qr"
+
+        );
+
+
+        link.setAttribute(
+
             "aria-haspopup",
 
             "dialog"
 
         );
 
-        link.setAttribute(
-
-            "aria-controls",
-
-            "qr"
-
-        );
 
         link.addEventListener(
 
@@ -3028,8 +4182,8 @@
 
 
     /* =====================================
-       41. БРАУЗЕР ОЙНАЛАРИ ЎРТАСИДА
-       ХАТЧЎПЛАРНИ ЯНГИЛАШ
+       47. БРАУЗЕР ОЙНАЛАРИ ЎРТАСИДА
+       МАЪЛУМОТЛАРНИ ЯНГИЛАШ
     ===================================== */
 
     window.addEventListener(
@@ -3054,9 +4208,11 @@
 
                 );
 
+
                 if (Array.isArray(saved)) {
 
                     bookmarks.clear();
+
 
                     saved.forEach((reference) => {
 
@@ -3068,32 +4224,12 @@
 
                     });
 
+
                     updateBookmarkCount();
 
+                    updateVerseAppearance();
 
-                    verseList.querySelectorAll(
-
-                        ".qr-save"
-
-                    ).forEach((button) => {
-
-                        const article = button.closest(
-                            "article"
-                        );
-
-                        if (article) {
-
-                            updateBookmarkButton(
-
-                                button,
-
-                                article.dataset.reference
-
-                            );
-
-                        }
-
-                    });
+                    updatePanelButtons();
 
 
                     if (!bookmarkList.hidden) {
@@ -3123,13 +4259,16 @@
 
                 );
 
+
                 if (parseReference(reference)) {
 
                     lastRead = reference;
 
-                    updateLastReadButtons();
-
                     updateResumeButton();
+
+                    updateVerseAppearance();
+
+                    updatePanelButtons();
 
                 }
 
@@ -3144,7 +4283,7 @@
 
             ) {
 
-                const savedSize = Number(
+                const size = Number(
 
                     getStorage(
 
@@ -3156,7 +4295,8 @@
 
                 );
 
-                if (Number.isFinite(savedSize)) {
+
+                if (Number.isFinite(size)) {
 
                     fontSize = Math.max(
 
@@ -3166,11 +4306,12 @@
 
                             MAX_FONT_SIZE,
 
-                            savedSize
+                            size
 
                         )
 
                     );
+
 
                     applyFontSize();
 
@@ -3184,18 +4325,21 @@
 
 
     /* =====================================
-       42. БОШЛАНҒИЧ ТЕКШИРУВ
+       48. БОШЛАНҒИЧ ТЕКШИРУВ
     ===================================== */
 
     function validateConfiguration() {
 
+        const totalAyahs = ayahCounts.reduce(
+
+            (sum, count) => sum + count,
+
+            0
+
+        );
+
+
         if (surahNames.length !== 114) {
-
-            console.error(
-
-                "Суралар рўйхатида хатолик бор."
-
-            );
 
             return false;
 
@@ -3204,33 +4348,12 @@
 
         if (ayahCounts.length !== 114) {
 
-            console.error(
-
-                "Оятлар сони рўйхатида хатолик бор."
-
-            );
-
             return false;
 
         }
 
 
-        const totalAyahs = ayahCounts.reduce(
-
-            (total, count) => total + count,
-
-            0
-
-        );
-
-
         if (totalAyahs !== 6236) {
-
-            console.error(
-
-                "Оятларнинг умумий сони мос келмади."
-
-            );
 
             return false;
 
@@ -3239,69 +4362,37 @@
 
         if (juzStarts.length !== 30) {
 
-            console.error(
-
-                "Поралар рўйхати тўлиқ эмас."
-
-            );
-
             return false;
 
         }
 
 
-        const validJuz = juzStarts.every(
+        return juzStarts.every((item) => {
 
-            (item, index) => {
+            return isValidReference(
 
-                return (
+                item[0],
 
-                    item.juz === index + 1 &&
-
-                    isValidReference(
-
-                        item.surah,
-
-                        item.ayah
-
-                    )
-
-                );
-
-            }
-
-        );
-
-
-        if (!validJuz) {
-
-            console.error(
-
-                "Поралар рақамида хатолик бор."
+                item[1]
 
             );
 
-            return false;
-
-        }
-
-
-        return true;
+        });
 
     }
 
 
     /* =====================================
-       43. МУТОЛАА ТИЗИМИНИ ИШГА ТУШИРИШ
+       49. ДАСТУРНИ ИШГА ТУШИРИШ
     ===================================== */
 
     function initializeReader() {
 
         if (!validateConfiguration()) {
 
-            showReaderError(
+            console.error(
 
-                "Қуръон мутолааси созламаларида "
+                "Қуръон бўлими созламаларида "
                 + "хатолик аниқланди."
 
             );
@@ -3317,43 +4408,19 @@
 
         applyFontSize();
 
+        updateModeButtons();
+
         updateBookmarkCount();
 
         updateResumeButton();
 
-        applyTranslationVisibility();
 
+        console.info(
 
-        const quranData = getQuranData();
+            "Fiqh Media Education — "
+            + "Мусҳаф мутолааси 3.0 ишга тушди."
 
-
-        if (!quranData) {
-
-            console.warn(
-
-                "Қуръон маълумотлари топилмади. "
-                + "js/verses.js файлини жойлаштиринг."
-
-            );
-
-        } else {
-
-            console.info(
-
-                "Fiqh Media Education — "
-                + "Қуръон мутолааси тизими ишга тушди."
-
-            );
-
-            console.info(
-
-                "Юкланган суралар сони:",
-
-                quranData.length
-
-            );
-
-        }
+        );
 
     }
 
@@ -3363,7 +4430,8 @@
 
     /* =====================================
        FIQH MEDIA EDUCATION
-       READER.JS КОДИ ТУГАДИ
+       READER.JS VERSION 3.0
+       КОД ТУГАДИ
     ===================================== */
 
 })();
